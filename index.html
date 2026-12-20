@@ -7,6 +7,13 @@
 <meta property="og:title" content="Kilgore Lions Club">
 <meta property="og:description" content="Serving Kilgore, Texas since 1931. Lunch every Thursday at noon. New faces always welcome at the table.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://kilgorelionsclub.org/">
+<meta property="og:image" content="https://kilgorelionsclub.org/christmas-volunteers.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="739">
+<meta property="og:image:alt" content="Six Kilgore Lions Club volunteers smiling together in the club hall during the Christmas Project">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kilgorelionsclub.org/christmas-volunteers.jpg">
 <link rel="icon" href="./lci-emblem.png">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Public+Sans:wght@400;500;600;700;800&display=swap');
@@ -384,6 +391,14 @@ display: grid; grid-template-columns: 1.15fr 1fr; gap: 36px; align-items: center
 .join-box { background: rgba(255,255,255,0.11); border: 1px solid rgba(255,255,255,0.24); border-radius: 12px; padding: 24px; }
 .join-box h4 { font-family: 'Fraunces', serif; color: #fff; font-size: 18px; margin-bottom: 10px; }
 .join-box p { font-size: 14.5px; margin-bottom: 16px; }
+.join-box a.join-fb {
+color: #fff; font-weight: 700; text-decoration: underline;
+text-decoration-color: var(--gold); text-decoration-thickness: 2px;
+text-underline-offset: 3px;
+}
+.join-box a.join-fb:hover, .join-box a.join-fb:focus {
+color: #fff; text-decoration-color: #FFDE55;
+}
 @media (max-width: 800px) { .join { grid-template-columns: 1fr; padding: 30px; } }
 .join-video { max-width: 760px; margin: 32px auto 0; }
 .join-video video { width: 100%; display: block; border-radius: 14px; border: 1px solid var(--line); background: #000; }
@@ -473,7 +488,7 @@ footer .col a:hover { color: var(--blue); }
 <div>
 <div class="eyebrow"><span class="dot"></span>Serving Kilgore since 1931</div>
 <h1>We meet.<br>We serve.<br><span>We show up.</span></h1>
-<p class="lede">For 95 years the Kilgore Lions Club has brought neighbors together over lunch, raised money that stays right here in town, and put in the work our community needs. New faces are always welcome at the table.</p>
+<p class="lede">For <span data-club-years>95</span> years the Kilgore Lions Club has brought neighbors together over lunch, raised money that stays right here in town, and put in the work our community needs. New faces are always welcome at the table.</p>
 <div class="hero-actions">
 <a href="https://www.paypal.com/donate/?hosted_button_id=FU5EFC6DERBBW" target="_blank" rel="noopener" class="btn btn-gold btn-give">Donate to the Club</a>
 <a href="#lunch" class="btn btn-primary">Come to Thursday Lunch</a>
@@ -482,7 +497,7 @@ footer .col a:hover { color: var(--blue); }
 </div>
 <div class="hero-badge">
 <img alt="Lions Clubs International emblem" src="./lci-emblem.png">
-<div class="cap">95 Years of Service · 1931–2026</div>
+<div class="cap"><span data-club-years>95</span> Years of Service · 1931–<span data-current-year>2026</span></div>
 </div>
 </div>
 </header>
@@ -498,7 +513,7 @@ footer .col a:hover { color: var(--blue); }
 </div>
 <div class="join-box">
 <h4>Stay in the loop</h4>
-<p>Join our GroupMe for weekly menu reminders and event updates, sent straight to your phone. Or find us on Facebook.</p>
+<p>Join our GroupMe for weekly menu reminders and event updates, sent straight to your phone. Or <a class="join-fb" href="https://www.facebook.com/KilgoreLionsClub" target="_blank" rel="noopener">find us on Facebook</a>.</p>
 <a href="https://groupme.com/join_group/116471191/upNUgMLu" target="_blank" rel="noopener" class="btn btn-gold">Join Our GroupMe</a>
 </div>
 </div>
@@ -750,7 +765,6 @@ Your browser does not support the video tag. <a href="./member-story.mp4">Watch 
 </div>
 </div>
 </div>
-</div>
 </section>
 
 <section class="section section-alt" id="service">
@@ -891,9 +905,13 @@ PO Box 1256<br>Kilgore, Texas 75663
 </div>
 </div>
 <div class="wrap">
-<p class="legal">© 2026 Kilgore Lions Club · Kilgore, Texas · Serving since 1931<br>The Lions Clubs International emblem is a registered trademark of Lions Clubs International, used by a chartered member club.</p>
+<p class="legal">© <span data-current-year>2026</span> Kilgore Lions Club · Kilgore, Texas · Serving since 1931<br>The Lions Clubs International emblem is a registered trademark of Lions Clubs International, used by a chartered member club.</p>
 </div>
 </footer>
+
+<script>
+(function(){var y = Math.max(2026, new Date().getFullYear());document.querySelectorAll('[data-current-year]').forEach(function(el){el.textContent=y;});document.querySelectorAll('[data-club-years]').forEach(function(el){el.textContent=y-1931;});})();
+</script>
 
 <script>
 /* Upcoming Lunches: badge the next lunch and hide the ones already past.
