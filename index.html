@@ -245,10 +245,159 @@ font-weight: 600; color: var(--ink-soft); margin-top: 3px;
 .lunch-note { margin-top: 22px; font-size: 15px; color: var(--ink-soft); }
 .lunch-note a { color: var(--blue); font-weight: 600; text-decoration: none; }
 .lunch-note a:hover { text-decoration: underline; }
+.lunch-head-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.lunch-cal {
+display: inline-flex; align-items: center; gap: 6px;
+margin-top: 12px; padding: 8px 12px; border-radius: 6px;
+border: 1.5px solid var(--blue); background: var(--paper);
+color: var(--blue); font-family: inherit; font-weight: 700;
+font-size: 13px; cursor: pointer; line-height: 1.2;
+}
+.lunch-cal:hover, .lunch-cal:focus { background: rgba(0,82,155,0.07); }
+.lunch-row.next .lunch-cal { background: var(--cream); }
 @media (max-width: 640px) {
 .lunch-row { grid-template-columns: 64px 1fr; gap: 14px; padding: 15px 16px; }
 .lunch-date .num { font-size: 22px; }
 .lunch-body h4 { font-size: 17px; }
+.lunch-cal { width: 100%; justify-content: center; }
+}
+
+/* ---------- BUTTONS AS BUTTONS ---------- */
+button.btn, button.nav-cta, a.btn { font-family: inherit; }
+button.btn { appearance: none; -webkit-appearance: none; }
+
+/* ---------- MODALS ---------- */
+.modal-root[hidden] { display: none !important; }
+.modal-root {
+position: fixed; inset: 0; z-index: 120;
+display: flex; align-items: flex-end; justify-content: center;
+padding: 12px;
+}
+.modal-backdrop {
+position: absolute; inset: 0; background: rgba(0,37,72,0.55);
+}
+.modal {
+position: relative; z-index: 1;
+width: min(560px, 100%); max-height: min(92vh, 860px);
+overflow: auto; background: var(--paper);
+border-radius: 16px 16px 12px 12px;
+border: 1px solid var(--line);
+box-shadow: 0 18px 50px rgba(0,37,72,0.28);
+padding: 22px 20px 24px;
+}
+.modal.modal-wide { width: min(720px, 100%); }
+.modal-close {
+position: absolute; top: 12px; right: 12px;
+width: 40px; height: 40px; border: 0; border-radius: 8px;
+background: var(--cream); color: var(--blue-ink);
+font-size: 24px; line-height: 1; cursor: pointer;
+}
+.modal-close:hover, .modal-close:focus { background: #efe8d6; }
+.modal:focus { outline: none; }
+.modal h2 { font-size: 26px; margin: 0 36px 8px 0; }
+.modal .modal-lede { color: var(--ink-soft); font-size: 16px; margin-bottom: 16px; }
+.guest-facts { display: grid; gap: 10px; margin: 0 0 18px; }
+.guest-fact {
+background: var(--cream); border: 1px solid var(--line);
+border-radius: 10px; padding: 12px 14px;
+}
+.guest-fact strong {
+display: block; font-size: 11.5px; font-weight: 800;
+letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-deep);
+margin-bottom: 3px;
+}
+.guest-fact span { font-size: 16px; color: var(--ink); }
+.modal-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.btn-quiet {
+background: transparent; border: 0; color: var(--blue);
+font-family: inherit; font-weight: 700; font-size: 14px;
+text-decoration: underline; text-underline-offset: 3px;
+cursor: pointer; padding: 8px 4px;
+}
+.copy-status { font-size: 13.5px; font-weight: 600; color: var(--blue); min-height: 1.2em; }
+.modal-foot-link { margin-top: 14px; font-size: 14.5px; }
+.modal-foot-link button {
+background: none; border: 0; padding: 0; color: var(--blue);
+font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline;
+}
+@media (min-width: 640px) {
+.modal-root { align-items: center; padding: 24px; }
+.modal { border-radius: 16px; padding: 28px 28px 26px; }
+.modal h2 { font-size: 30px; }
+}
+
+/* ---------- SPEAKER CALENDAR ---------- */
+.cal-toolbar {
+display: flex; align-items: center; justify-content: space-between;
+gap: 10px; margin-bottom: 12px;
+}
+.cal-toolbar h3 { font-size: 20px; }
+.cal-nav {
+width: 42px; height: 42px; border-radius: 8px; border: 1.5px solid var(--line);
+background: var(--cream); color: var(--blue-ink); font-size: 20px; cursor: pointer;
+}
+.cal-nav:disabled { opacity: 0.35; cursor: default; }
+.cal-legend {
+display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 0 0 14px;
+font-size: 12.5px; font-weight: 700; color: var(--ink-soft);
+}
+.cal-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.cal-swatch { width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.08); }
+.cal-swatch.open { background: #E7F4EA; border-color: #2F7D4A; }
+.cal-swatch.booked { background: #D9E6F4; border-color: var(--blue); }
+.cal-swatch.students { background: #FFF3BF; border-color: var(--gold-deep); }
+.cal-swatch.holiday { background: #E8E4DC; border-color: #9A9488; }
+.cal-grid {
+display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;
+}
+.cal-dow {
+text-align: center; font-size: 11px; font-weight: 800;
+letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft);
+padding-bottom: 4px;
+}
+.cal-cell {
+min-height: 64px; border-radius: 8px; border: 1px solid var(--line);
+background: #F4F1E8; padding: 6px 5px; text-align: left;
+font-family: inherit; color: var(--ink-soft); font-size: 12px;
+}
+.cal-cell .d { display: block; font-weight: 800; font-size: 13px; color: inherit; }
+.cal-cell .lbl { display: block; margin-top: 3px; line-height: 1.25; font-size: 10.5px; overflow-wrap: anywhere; }
+.cal-cell.empty { background: transparent; border-color: transparent; min-height: 0; }
+.cal-cell.past { opacity: 0.45; }
+.cal-cell.open {
+background: #E7F4EA; border-color: #2F7D4A; color: #1D5A34; cursor: pointer;
+}
+.cal-cell.open:hover, .cal-cell.open:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+.cal-cell.open.selected { background: var(--blue); border-color: var(--blue-deep); color: #fff; }
+.cal-cell.booked { background: #D9E6F4; border-color: #8AADC9; color: var(--blue-ink); }
+.cal-cell.students { background: #FFF3BF; border-color: var(--gold-deep); color: var(--blue-ink); }
+.cal-cell.holiday { background: #E8E4DC; border-color: #C9C2B4; color: #5C584F; }
+.speaker-form { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.speaker-form[hidden] { display: none; }
+.speaker-picked {
+background: var(--cream); border-left: 5px solid var(--gold);
+border-radius: 8px; padding: 10px 12px; margin-bottom: 14px;
+font-weight: 700; color: var(--blue-ink);
+}
+.field { display: grid; gap: 5px; margin-bottom: 12px; }
+.field label { font-size: 13.5px; font-weight: 700; color: var(--blue-ink); }
+.field input, .field textarea {
+width: 100%; border: 1.5px solid var(--line); border-radius: 8px;
+padding: 11px 12px; font: inherit; font-size: 16px; background: #fff; color: var(--ink);
+}
+.field textarea { min-height: 84px; resize: vertical; }
+.field .hint { font-size: 12.5px; color: var(--ink-soft); }
+.field-error { color: #9B1C1C; font-size: 13px; font-weight: 700; min-height: 1.2em; }
+@media (max-width: 560px) {
+.cal-dow, .cal-cell.empty, .cal-grid > .cal-cell:not([data-date]) { display: none; }
+.cal-grid { grid-template-columns: 1fr; gap: 8px; }
+.cal-cell[data-date] {
+min-height: 0; display: flex; align-items: center; justify-content: space-between;
+gap: 12px; padding: 12px 14px;
+}
+.cal-cell[data-date] .d { font-size: 16px; white-space: nowrap; flex-shrink: 0; }
+.cal-cell[data-date] .d::before { content: "Thu "; font-weight: 700; }
+.cal-cell[data-date] .lbl { margin-top: 0; font-size: 13.5px; text-align: right; }
 }
 
 /* ---------- SECTIONS ---------- */
@@ -444,6 +593,7 @@ color: var(--ink); margin-bottom: 10px; font-weight: 800; font-family: 'Public S
 footer .col a { display: block; text-decoration: none; color: var(--ink-soft); margin-bottom: 8px; }
 footer .col a:hover { color: var(--blue); }
 .legal { text-align: center; font-size: 12px; color: var(--ink-soft); margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+body.modal-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
@@ -492,6 +642,7 @@ footer .col a:hover { color: var(--blue); }
 <div class="hero-actions">
 <a href="https://www.paypal.com/donate/?hosted_button_id=FU5EFC6DERBBW" target="_blank" rel="noopener" class="btn btn-gold btn-give">Donate to the Club</a>
 <a href="#lunch" class="btn btn-primary">Come to Thursday Lunch</a>
+<button type="button" class="btn btn-outline js-open-guest">Visit as a Guest</button>
 </div>
 <p class="hero-give-note">PayPal or Venmo</p>
 </div>
@@ -510,6 +661,7 @@ footer .col a:hover { color: var(--blue); }
 <div>
 <h2>Ready to join us?</h2>
 <p>Show up to a Thursday lunch. No commitment needed to come try it out. Bring a friend, bring an appetite, and see whether this is your kind of room. Most of our members walked in exactly the same way.</p>
+<p style="margin-top:18px"><button type="button" class="btn btn-gold js-open-guest">Visit as a Guest</button></p>
 </div>
 <div class="join-box">
 <h4>Stay in the loop</h4>
@@ -550,6 +702,10 @@ Your browser does not support the video tag. <a href="./member-story.mp4">Watch 
 <div class="eyebrow"><span class="dot"></span>Thursdays at Noon</div>
 <h2>Upcoming Lunches</h2>
 <p>307 N. Rusk Street, $15 per person, home cooked every week. You do not have to be a member to eat with us — guests are always welcome, so bring a friend.</p>
+<div class="lunch-head-actions">
+<button type="button" class="btn btn-primary js-open-speaker">Request a Date to Speak</button>
+<button type="button" class="btn btn-outline js-open-guest">Visit as a Guest</button>
+</div>
 </div>
 <div class="lunch-list">
 <article class="lunch-row" data-date="2026-08-27">
@@ -686,7 +842,7 @@ Your browser does not support the video tag. <a href="./member-story.mp4">Watch 
 </div>
 </article>
 </div>
-<p class="lunch-note">Want to speak to the club, or have a program worth sharing? Email <a href="mailto:info@kilgorelionsclub.org">info@kilgorelionsclub.org</a> and we will get you on the schedule.</p>
+<p class="lunch-note">Want to speak to the club, or have a program worth sharing? <button type="button" class="btn-quiet js-open-speaker">Request a Date to Speak</button> and we will get you on the schedule. You can also email <a href="mailto:info@kilgorelionsclub.com,tojones@cutx.org">info@kilgorelionsclub.com</a>.</p>
 </div>
 </section>
 
@@ -865,6 +1021,79 @@ Your browser does not support the video tag. <a href="./member-story.mp4">Watch 
 
 </main>
 
+<div class="modal-root" id="guest-modal" hidden>
+<div class="modal-backdrop" data-close-modal></div>
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="guest-modal-title" tabindex="-1">
+<button type="button" class="modal-close" data-close-modal aria-label="Close guest visit details">&times;</button>
+<h2 id="guest-modal-title">Visit as a Guest</h2>
+<p class="modal-lede">First time at Thursday lunch? You are welcome at the table. Here is what to expect.</p>
+<div class="guest-facts">
+<div class="guest-fact"><strong>When</strong><span>Thursdays at 12:00 PM Central, wrapped up by 1:00 PM</span></div>
+<div class="guest-fact"><strong>Where</strong><span>Kilgore Lions Club, 307 N. Rusk Street, Kilgore, TX 75662</span></div>
+<div class="guest-fact"><strong>Lunch</strong><span>$15 per person, catered by Charlotte Gossage (assisted by Wayne Gossage)</span></div>
+<div class="guest-fact"><strong>What to expect</strong><span>Warm welcome, lunch, brief club updates, and a local guest speaker.</span></div>
+</div>
+<div class="modal-actions">
+<a class="btn btn-primary" id="guest-mailto" href="mailto:info@kilgorelionsclub.com,tojones@cutx.org?subject=Thursday%20Lunch%20Guest%20Visit&amp;body=Hello%20Kilgore%20Lions%20Club%2C%0A%0AI%20would%20like%20to%20visit%20Thursday%20lunch%20as%20a%20guest.%0A%0AName%3A%20%0ANumber%20of%20guests%3A%20%0AThursday%20date%20(if%20known)%3A%20%0A%0AThank%20you!">Let Us Know You&rsquo;re Coming</a>
+<button type="button" class="btn btn-outline" id="copy-guest-emails">Copy Email Addresses</button>
+</div>
+<p class="copy-status" id="guest-copy-status" aria-live="polite"></p>
+<p class="modal-foot-link">Want to share a program instead? <button type="button" class="js-open-speaker">Request a Date to Speak</button></p>
+</div>
+</div>
+
+<div class="modal-root" id="speaker-modal" hidden>
+<div class="modal-backdrop" data-close-modal></div>
+<div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="speaker-modal-title" tabindex="-1">
+<button type="button" class="modal-close" data-close-modal aria-label="Close speaker request">&times;</button>
+<h2 id="speaker-modal-title">Request a Date to Speak</h2>
+<p class="modal-lede">Pick an open Thursday. We meet at noon, and a typical program is a short talk after lunch.</p>
+<div class="cal-legend" aria-hidden="true">
+<span><i class="cal-swatch open"></i> Open</span>
+<span><i class="cal-swatch booked"></i> Booked</span>
+<span><i class="cal-swatch students"></i> Students of the Month</span>
+<span><i class="cal-swatch holiday"></i> Holiday / No Meeting</span>
+</div>
+<div class="cal-toolbar">
+<button type="button" class="cal-nav" id="cal-prev" aria-label="Previous month">&lsaquo;</button>
+<h3 id="cal-month-label">Month</h3>
+<button type="button" class="cal-nav" id="cal-next" aria-label="Next month">&rsaquo;</button>
+</div>
+<div class="cal-grid" id="cal-grid" role="grid" aria-labelledby="cal-month-label"></div>
+<form class="speaker-form" id="speaker-form" hidden novalidate>
+<p class="speaker-picked" id="speaker-picked-date">Selected date</p>
+<div class="field">
+<label for="speaker-name">Name <span aria-hidden="true">*</span></label>
+<input id="speaker-name" name="name" type="text" autocomplete="name" required>
+</div>
+<div class="field">
+<label for="speaker-org">Organization / Title</label>
+<input id="speaker-org" name="org" type="text" autocomplete="organization">
+<span class="hint">Optional</span>
+</div>
+<div class="field">
+<label for="speaker-topic">Topic / Program Idea <span aria-hidden="true">*</span></label>
+<textarea id="speaker-topic" name="topic" required></textarea>
+</div>
+<div class="field">
+<label for="speaker-contact">Email or Phone <span aria-hidden="true">*</span></label>
+<input id="speaker-contact" name="contact" type="text" autocomplete="email" required>
+</div>
+<div class="field">
+<label for="speaker-notes">Notes</label>
+<textarea id="speaker-notes" name="notes"></textarea>
+<span class="hint">Optional</span>
+</div>
+<p class="field-error" id="speaker-form-error" aria-live="polite"></p>
+<div class="modal-actions">
+<button type="submit" class="btn btn-primary">Send Speaker Request</button>
+<button type="button" class="btn btn-outline" id="copy-speaker-request">Copy Request Details</button>
+</div>
+<p class="copy-status" id="speaker-copy-status" aria-live="polite"></p>
+</form>
+</div>
+</div>
+
 <footer>
 <div class="wrap footer-inner">
 <div>
@@ -979,6 +1208,424 @@ setInterval(refreshLunches, 60 * 60 * 1000);
 document.addEventListener('visibilitychange', function () {
 if (!document.hidden) refreshLunches();
 });
+})();
+</script>
+
+<script>
+(function () {
+var CLUB_EMAILS = 'info@kilgorelionsclub.com,tojones@cutx.org';
+var LOCATION = 'Kilgore Lions Club, 307 N. Rusk Street, Kilgore, TX 75662';
+var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+var DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+function pad(n) { return n < 10 ? '0' + n : String(n); }
+function ymd(y, m, d) { return y + '-' + pad(m + 1) + '-' + pad(d); }
+function parseYmd(str) {
+var p = String(str).split('-');
+return { y: +p[0], m: +p[1] - 1, d: +p[2] };
+}
+function chicagoTodayYmd() {
+return new Intl.DateTimeFormat('en-CA', {
+timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit'
+}).format(new Date());
+}
+function weekdayUtc(y, m, d) {
+return new Date(Date.UTC(y, m, d)).getUTCDay();
+}
+function daysInMonth(y, m) {
+return new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+}
+function lastThursdayOfMonth(y, m) {
+var last = daysInMonth(y, m);
+var wd = weekdayUtc(y, m, last);
+var delta = (wd - 4 + 7) % 7;
+return last - delta;
+}
+function thanksgivingThursday(y) {
+var firstWd = weekdayUtc(y, 10, 1);
+var firstThu = 1 + ((4 - firstWd + 7) % 7);
+return firstThu + 21;
+}
+function isHolidayThursday(y, m, d) {
+if (weekdayUtc(y, m, d) !== 4) return false;
+if (m === 10 && d === thanksgivingThursday(y)) return 'Thanksgiving week';
+if (m === 11 && d >= 21 && d <= 27) return 'Christmas week';
+if ((m === 11 && d >= 28) || (m === 0 && d <= 3)) return "New Year's week";
+if (m === 6 && d >= 2 && d <= 6) return 'Independence Day week';
+return false;
+}
+function formatLongDate(dateStr) {
+var p = parseYmd(dateStr);
+var dt = new Date(Date.UTC(p.y, p.m, p.d));
+return new Intl.DateTimeFormat('en-US', {
+weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC'
+}).format(dt);
+}
+function escapeHtml(text) {
+return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function speakerLabel(row) {
+var h4 = row.querySelector('h4');
+if (!h4) return 'Thursday Lunch';
+var clone = h4.cloneNode(true);
+var org = clone.querySelector('.org');
+var orgText = org ? org.textContent.replace(/\s+/g, ' ').trim() : '';
+if (org) org.parentNode.removeChild(org);
+var name = clone.textContent.replace(/\s+/g, ' ').trim() || 'Thursday Lunch';
+return orgText ? name + ' — ' + orgText : name;
+}
+function bookedMap() {
+var map = {};
+document.querySelectorAll('#lunches .lunch-row[data-date]').forEach(function (row) {
+map[row.getAttribute('data-date')] = speakerLabel(row);
+});
+return map;
+}
+function thursdayStatus(dateStr, booked) {
+var p = parseYmd(dateStr);
+var today = chicagoTodayYmd();
+if (dateStr < today) return { kind: 'past', label: 'Past' };
+var holiday = isHolidayThursday(p.y, p.m, p.d);
+if (holiday) return { kind: 'holiday', label: holiday };
+if (booked[dateStr]) return { kind: 'booked', label: booked[dateStr] };
+if (p.d === lastThursdayOfMonth(p.y, p.m)) return { kind: 'students', label: 'Students of the Month' };
+return { kind: 'open', label: 'Open' };
+}
+
+function icsEscape(text) {
+return String(text).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/;/g, '\\;').replace(/,/g, '\\,');
+}
+function foldIcs(line) {
+if (line.length <= 75) return line;
+var out = line.slice(0, 75);
+var rest = line.slice(75);
+while (rest.length) {
+out += '\r\n ' + rest.slice(0, 74);
+rest = rest.slice(74);
+}
+return out;
+}
+function utcStamp(date) {
+return date.getUTCFullYear() + pad(date.getUTCMonth() + 1) + pad(date.getUTCDate()) + 'T' +
+pad(date.getUTCHours()) + pad(date.getUTCMinutes()) + pad(date.getUTCSeconds()) + 'Z';
+}
+function buildIcs(dateStr, program) {
+var p = parseYmd(dateStr);
+var stamp = dateStr.replace(/-/g, '');
+var summary = 'Kilgore Lions Club Lunch: ' + program;
+var description = program + '. $15 catered lunch. Kilgore Lions Club meets Thursdays at 12:00 PM Central and wraps up by 1:00 PM.';
+var lines = [
+'BEGIN:VCALENDAR',
+'VERSION:2.0',
+'PRODID:-//Kilgore Lions Club//Thursday Lunch//EN',
+'CALSCALE:GREGORIAN',
+'METHOD:PUBLISH',
+'BEGIN:VTIMEZONE',
+'TZID:America/Chicago',
+'BEGIN:DAYLIGHT',
+'TZOFFSETFROM:-0600',
+'TZOFFSETTO:-0500',
+'TZNAME:CDT',
+'DTSTART:19700308T020000',
+'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU',
+'END:DAYLIGHT',
+'BEGIN:STANDARD',
+'TZOFFSETFROM:-0500',
+'TZOFFSETTO:-0600',
+'TZNAME:CST',
+'DTSTART:19701101T020000',
+'RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU',
+'END:STANDARD',
+'END:VTIMEZONE',
+'BEGIN:VEVENT',
+'UID:lunch-' + stamp + '@kilgorelionsclub.com',
+'DTSTAMP:' + utcStamp(new Date()),
+'DTSTART;TZID=America/Chicago:' + stamp + 'T120000',
+'DTEND;TZID=America/Chicago:' + stamp + 'T130000',
+'SUMMARY:' + icsEscape(summary),
+'LOCATION:' + icsEscape(LOCATION),
+'DESCRIPTION:' + icsEscape(description),
+'END:VEVENT',
+'END:VCALENDAR'
+];
+return lines.map(foldIcs).join('\r\n') + '\r\n';
+}
+function downloadIcs(dateStr, program) {
+var blob = new Blob([buildIcs(dateStr, program)], { type: 'text/calendar;charset=utf-8' });
+var url = URL.createObjectURL(blob);
+var a = document.createElement('a');
+a.href = url;
+a.download = 'kilgore-lions-lunch-' + dateStr + '.ics';
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+}
+function addCalendarButtons() {
+document.querySelectorAll('#lunches .lunch-row[data-date]').forEach(function (row) {
+if (row.querySelector('.lunch-cal')) return;
+var body = row.querySelector('.lunch-body');
+if (!body) return;
+var btn = document.createElement('button');
+btn.type = 'button';
+btn.className = 'lunch-cal';
+btn.textContent = 'Add to Calendar';
+btn.addEventListener('click', function () {
+downloadIcs(row.getAttribute('data-date'), speakerLabel(row));
+});
+body.appendChild(btn);
+});
+}
+
+function copyText(text, statusEl, okMsg) {
+function done(ok) {
+if (!statusEl) return;
+statusEl.textContent = ok ? okMsg : 'Copy failed. Please copy the details manually.';
+}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { fallback(); });
+} else {
+fallback();
+}
+function fallback() {
+var ta = document.createElement('textarea');
+ta.value = text;
+ta.setAttribute('readonly', '');
+ta.style.position = 'fixed';
+ta.style.left = '-9999px';
+document.body.appendChild(ta);
+ta.select();
+var ok = false;
+try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+document.body.removeChild(ta);
+done(ok);
+}
+}
+
+var lastFocus = null;
+function openModal(id) {
+var root = document.getElementById(id);
+if (!root) return;
+closeModals(true);
+lastFocus = document.activeElement;
+root.hidden = false;
+document.body.classList.add('modal-open');
+var dialog = root.querySelector('.modal');
+if (dialog) dialog.focus();
+}
+function closeModals(keepFocus) {
+document.querySelectorAll('.modal-root').forEach(function (root) { root.hidden = true; });
+document.body.classList.remove('modal-open');
+if (!keepFocus && lastFocus && lastFocus.focus) lastFocus.focus();
+}
+
+var guestModal = document.getElementById('guest-modal');
+var speakerModal = document.getElementById('speaker-modal');
+var calGrid = document.getElementById('cal-grid');
+var calLabel = document.getElementById('cal-month-label');
+var calPrev = document.getElementById('cal-prev');
+var calNext = document.getElementById('cal-next');
+var speakerForm = document.getElementById('speaker-form');
+var pickedDateEl = document.getElementById('speaker-picked-date');
+var formError = document.getElementById('speaker-form-error');
+
+var todayParts = parseYmd(chicagoTodayYmd());
+var viewYear = todayParts.y;
+var viewMonth = todayParts.m;
+var minYear = todayParts.y;
+var minMonth = todayParts.m;
+var maxDate = new Date(Date.UTC(todayParts.y, todayParts.m + 5, 1));
+var maxYear = maxDate.getUTCFullYear();
+var maxMonth = maxDate.getUTCMonth();
+var selectedDate = '';
+
+function monthIndex(y, m) { return y * 12 + m; }
+function clampView() {
+if (monthIndex(viewYear, viewMonth) < monthIndex(minYear, minMonth)) {
+viewYear = minYear; viewMonth = minMonth;
+}
+if (monthIndex(viewYear, viewMonth) > monthIndex(maxYear, maxMonth)) {
+viewYear = maxYear; viewMonth = maxMonth;
+}
+}
+
+function renderCalendar() {
+clampView();
+var booked = bookedMap();
+calLabel.textContent = MONTHS[viewMonth] + ' ' + viewYear;
+calPrev.disabled = monthIndex(viewYear, viewMonth) <= monthIndex(minYear, minMonth);
+calNext.disabled = monthIndex(viewYear, viewMonth) >= monthIndex(maxYear, maxMonth);
+calGrid.innerHTML = '';
+DOW.forEach(function (name) {
+var h = document.createElement('div');
+h.className = 'cal-dow';
+h.textContent = name;
+calGrid.appendChild(h);
+});
+var firstWd = weekdayUtc(viewYear, viewMonth, 1);
+var i;
+for (i = 0; i < firstWd; i++) {
+var empty = document.createElement('div');
+empty.className = 'cal-cell empty';
+calGrid.appendChild(empty);
+}
+var total = daysInMonth(viewYear, viewMonth);
+for (var d = 1; d <= total; d++) {
+var cell;
+var dateStr = ymd(viewYear, viewMonth, d);
+if (weekdayUtc(viewYear, viewMonth, d) !== 4) {
+cell = document.createElement('div');
+cell.className = 'cal-cell';
+cell.innerHTML = '<span class="d">' + d + '</span>';
+} else {
+var status = thursdayStatus(dateStr, booked);
+cell = document.createElement(status.kind === 'open' ? 'button' : 'div');
+if (status.kind === 'open') cell.type = 'button';
+cell.className = 'cal-cell ' + status.kind + (selectedDate === dateStr ? ' selected' : '');
+cell.setAttribute('data-date', dateStr);
+cell.setAttribute('data-status', status.kind);
+var label = status.kind === 'open' ? 'Open' : status.label;
+cell.setAttribute('title', formatLongDate(dateStr) + ': ' + label);
+cell.innerHTML = '<span class="d">' + d + '</span><span class="lbl">' + escapeHtml(label) + '</span>';
+if (status.kind === 'open') {
+cell.setAttribute('aria-label', formatLongDate(dateStr) + ', open for a speaker');
+cell.addEventListener('click', function (ev) {
+selectThursday(ev.currentTarget.getAttribute('data-date'));
+});
+} else {
+cell.setAttribute('aria-disabled', 'true');
+}
+}
+calGrid.appendChild(cell);
+}
+}
+
+function selectThursday(dateStr) {
+selectedDate = dateStr;
+pickedDateEl.textContent = 'Selected Date: ' + formatLongDate(dateStr) + ' at 12:00 PM Central';
+speakerForm.hidden = false;
+formError.textContent = '';
+renderCalendar();
+speakerForm.scrollIntoView({ block: 'nearest' });
+var nameField = document.getElementById('speaker-name');
+if (nameField) nameField.focus();
+}
+
+function speakerDetails() {
+var name = document.getElementById('speaker-name').value.trim();
+var org = document.getElementById('speaker-org').value.trim();
+var topic = document.getElementById('speaker-topic').value.trim();
+var contact = document.getElementById('speaker-contact').value.trim();
+var notes = document.getElementById('speaker-notes').value.trim();
+return {
+name: name, org: org, topic: topic, contact: contact, notes: notes,
+dateLabel: selectedDate ? formatLongDate(selectedDate) : ''
+};
+}
+function validateSpeaker() {
+var d = speakerDetails();
+if (!selectedDate) return 'Please pick an open Thursday first.';
+if (!d.name) return 'Please enter your name.';
+if (!d.topic) return 'Please enter a topic or program idea.';
+if (!d.contact) return 'Please enter an email or phone number.';
+return '';
+}
+function speakerBody(d) {
+return [
+'Speaker request for Kilgore Lions Club Thursday lunch',
+'',
+'Selected Date: ' + d.dateLabel,
+'Name: ' + d.name,
+'Organization / Title: ' + (d.org || '(none)'),
+'Topic / Program Idea: ' + d.topic,
+'Email or Phone: ' + d.contact,
+'Notes: ' + (d.notes || '(none)')
+].join('\n');
+}
+function speakerMailto(d) {
+var subject = 'Speaker Request: ' + d.dateLabel + ' - ' + d.name;
+return 'mailto:' + CLUB_EMAILS + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(speakerBody(d));
+}
+
+function openSpeaker() {
+selectedDate = '';
+speakerForm.hidden = true;
+formError.textContent = '';
+document.getElementById('speaker-copy-status').textContent = '';
+todayParts = parseYmd(chicagoTodayYmd());
+viewYear = todayParts.y;
+viewMonth = todayParts.m;
+minYear = todayParts.y;
+minMonth = todayParts.m;
+maxDate = new Date(Date.UTC(todayParts.y, todayParts.m + 5, 1));
+maxYear = maxDate.getUTCFullYear();
+maxMonth = maxDate.getUTCMonth();
+renderCalendar();
+openModal('speaker-modal');
+}
+
+document.querySelectorAll('.js-open-guest').forEach(function (el) {
+el.addEventListener('click', function (e) {
+e.preventDefault();
+openModal('guest-modal');
+});
+});
+document.querySelectorAll('.js-open-speaker').forEach(function (el) {
+el.addEventListener('click', function (e) {
+e.preventDefault();
+openSpeaker();
+});
+});
+document.querySelectorAll('[data-close-modal]').forEach(function (el) {
+el.addEventListener('click', function () { closeModals(); });
+});
+document.addEventListener('keydown', function (e) {
+if (e.key === 'Escape') closeModals();
+});
+
+var copyEmails = document.getElementById('copy-guest-emails');
+if (copyEmails) {
+copyEmails.addEventListener('click', function () {
+copyText('info@kilgorelionsclub.com\ntojones@cutx.org', document.getElementById('guest-copy-status'), 'Email addresses copied.');
+});
+}
+
+calPrev.addEventListener('click', function () {
+viewMonth -= 1;
+if (viewMonth < 0) { viewMonth = 11; viewYear -= 1; }
+renderCalendar();
+});
+calNext.addEventListener('click', function () {
+viewMonth += 1;
+if (viewMonth > 11) { viewMonth = 0; viewYear += 1; }
+renderCalendar();
+});
+
+speakerForm.addEventListener('submit', function (e) {
+e.preventDefault();
+var err = validateSpeaker();
+formError.textContent = err;
+if (err) return;
+var d = speakerDetails();
+window.location.href = speakerMailto(d);
+});
+document.getElementById('copy-speaker-request').addEventListener('click', function () {
+var err = validateSpeaker();
+formError.textContent = err;
+if (err) return;
+var d = speakerDetails();
+var subject = 'Speaker Request: ' + d.dateLabel + ' - ' + d.name;
+copyText('To: ' + CLUB_EMAILS + '\nSubject: ' + subject + '\n\n' + speakerBody(d), document.getElementById('speaker-copy-status'), 'Request details copied.');
+});
+
+function boot() {
+addCalendarButtons();
+}
+if (document.readyState === 'loading') {
+document.addEventListener('DOMContentLoaded', boot);
+} else {
+boot();
+}
 })();
 </script>
 
