@@ -447,6 +447,147 @@ gap: 12px; padding: 12px 14px;
 .cal-cell[data-date] .lbl { margin-top: 0; font-size: 13.5px; text-align: right; }
 }
 
+/* ---------- CLUB CALENDAR ---------- */
+.club-cal {
+background: var(--paper); border: 1px solid var(--line);
+border-radius: 14px; padding: 22px 20px 20px;
+}
+.club-cal-toolbar {
+display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+margin-bottom: 14px;
+}
+.club-cal-toolbar h3 {
+flex: 1 1 auto; font-size: 24px; text-align: center; min-width: 10ch;
+}
+.club-cal-nav {
+width: 44px; height: 44px; border-radius: 8px; border: 1.5px solid var(--line);
+background: var(--cream); color: var(--blue-ink); font-size: 22px; cursor: pointer;
+flex: 0 0 auto;
+}
+.club-cal-nav:hover, .club-cal-nav:focus { background: #efe8d6; }
+.club-cal-next-event { margin-left: auto; padding: 10px 16px; font-size: 14px; }
+.club-cal-legend {
+display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 16px;
+font-size: 13px; font-weight: 700; color: var(--ink-soft);
+}
+.club-cal-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.club-cal-dot {
+width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: 0 0 auto;
+}
+.club-cal-dot.lunch { background: var(--blue); }
+.club-cal-dot.students { background: var(--gold-deep); }
+.club-cal-dot.special { background: #C2410C; }
+.club-cal-layout {
+display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+gap: 20px; align-items: start;
+}
+.club-cal-dow, .club-cal-grid {
+display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px;
+}
+.club-cal-dow { margin-bottom: 6px; }
+.club-cal-dow span {
+text-align: center; font-size: 11px; font-weight: 800;
+letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft);
+}
+.club-cal-day {
+min-height: 52px; border-radius: 10px; border: 1px solid var(--line);
+background: var(--cream); color: var(--ink); font-family: inherit;
+padding: 6px 4px 8px; cursor: default; display: flex; flex-direction: column;
+align-items: center; justify-content: flex-start; gap: 5px;
+}
+.club-cal-day .num { font-weight: 800; font-size: 14px; line-height: 1.2; }
+.club-cal-day.empty {
+background: transparent; border-color: transparent; min-height: 0; padding: 0;
+}
+.club-cal-day.has-event { cursor: pointer; background: #fff; }
+.club-cal-day.has-event:hover, .club-cal-day.has-event:focus {
+outline: 2px solid var(--blue); outline-offset: 1px;
+}
+.club-cal-day.today { box-shadow: inset 0 0 0 1.5px var(--gold-deep); }
+.club-cal-day.selected {
+background: var(--blue); border-color: var(--blue-deep); color: #fff;
+}
+.club-cal-day.selected .club-cal-dot.lunch { background: #fff; }
+.club-cal-day.selected .club-cal-dot.students { background: var(--gold); }
+.club-cal-day.selected .club-cal-dot.special { background: #FDBA74; }
+.club-cal-dots { display: flex; gap: 3px; min-height: 10px; }
+.club-cal-detail {
+background: var(--cream); border: 1px solid var(--line); border-radius: 12px;
+padding: 16px 16px 18px; min-height: 180px;
+}
+.club-cal-detail-empty { color: var(--ink-soft); font-size: 15.5px; }
+.club-cal-kicker {
+display: inline-flex; align-items: center; gap: 7px;
+font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em;
+text-transform: uppercase; margin-bottom: 8px;
+}
+.club-cal-kicker.lunch { color: var(--blue); }
+.club-cal-kicker.students { color: var(--gold-deep); }
+.club-cal-kicker.special { color: #C2410C; }
+.club-cal-detail h3 { font-size: 22px; margin-bottom: 8px; }
+.club-cal-meta { font-size: 15px; color: var(--ink-soft); margin-bottom: 6px; }
+.club-cal-meta strong { color: var(--ink); }
+.club-cal-desc { font-size: 15px; color: var(--ink-soft); margin: 10px 0 14px; white-space: pre-wrap; }
+.club-cal-detail .btn { width: 100%; text-align: center; }
+.club-cal-detail + .club-cal-detail { margin-top: 12px; }
+.club-cal-month-list { margin-top: 22px; }
+.club-cal-month-list h3 { font-size: 22px; margin-bottom: 12px; }
+.club-cal-event {
+display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center;
+width: 100%; text-align: left; background: var(--cream); border: 1px solid var(--line);
+border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; cursor: pointer;
+font-family: inherit; color: inherit;
+}
+.club-cal-event:hover, .club-cal-event:focus { border-color: var(--blue); }
+.club-cal-event.selected { border-color: var(--blue); box-shadow: inset 4px 0 0 var(--blue); background: #fff; }
+.club-cal-event .when {
+text-align: center; background: var(--paper); border: 1px solid var(--line);
+border-radius: 8px; padding: 6px 0 5px;
+}
+.club-cal-event .when .mon {
+display: block; font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em;
+text-transform: uppercase; color: var(--gold-deep);
+}
+.club-cal-event .when .num {
+display: block; font-family: 'Fraunces', serif; font-weight: 900;
+font-size: 22px; line-height: 1.1; color: var(--blue);
+}
+.club-cal-event h4 { font-size: 16.5px; margin-bottom: 2px; }
+.club-cal-event p { font-size: 13.5px; color: var(--ink-soft); }
+.club-cal-badge {
+font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+padding: 4px 8px; border-radius: 100px; white-space: nowrap;
+}
+.club-cal-badge.lunch { background: #D9E6F4; color: var(--blue-ink); }
+.club-cal-badge.students { background: #FFF3BF; color: var(--blue-ink); }
+.club-cal-badge.special { background: #FFEDD5; color: #9A3412; }
+.club-cal-empty-month {
+background: var(--cream); border: 1px dashed var(--line); border-radius: 12px;
+padding: 16px; color: var(--ink-soft); font-size: 15.5px;
+}
+.club-cal-footer {
+margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line);
+display: flex; justify-content: flex-start;
+}
+.club-cal-status { margin-top: 12px; color: var(--ink-soft); font-size: 15px; }
+.club-cal-status[hidden] { display: none; }
+#calendar { scroll-margin-top: 84px; }
+@media (max-width: 860px) {
+.club-cal-layout { grid-template-columns: 1fr; }
+.club-cal-toolbar h3 { order: -1; flex: 1 1 100%; }
+.club-cal-next-event { width: 100%; text-align: center; margin-left: 0; }
+}
+@media (max-width: 560px) {
+#calendar .wrap { padding: 0 12px; }
+.club-cal { padding: 14px 8px 16px; }
+.club-cal-dow, .club-cal-grid { gap: 4px; }
+.club-cal-day { min-height: 44px; border-radius: 8px; padding: 5px 2px 6px; }
+.club-cal-day .num { font-size: 13px; }
+.club-cal-event { grid-template-columns: 56px 1fr; }
+.club-cal-badge { grid-column: 2; justify-self: start; }
+.club-cal-footer .btn { width: 100%; text-align: center; }
+}
+
 /* ---------- SECTIONS ---------- */
 .section { padding: 60px 0; }
 .section-alt { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -702,6 +843,7 @@ body.modal-open { overflow: hidden; }
 </a>
 <ul class="nav-links">
 <li><a class="nav-link" href="#lunches">Thursday Lunch</a></li>
+<li><a class="nav-link" href="#calendar">Calendar</a></li>
 <li><a class="nav-link" href="#events">Events</a></li>
 <li><a class="nav-link" href="#service">What We Do</a></li>
 <li><a class="nav-link" href="#give">Give</a></li>
@@ -926,6 +1068,48 @@ Your browser does not support the video tag. <a href="./member-story.mp4">Watch 
 </article>
 </div>
 <p class="lunch-note">Want to speak to the club, or have a program worth sharing? <button type="button" class="btn-quiet js-open-speaker">Request a Date to Speak</button> and we will get you on the schedule. You can also email <a href="mailto:info@kilgorelionsclub.com,tojones@cutx.org">info@kilgorelionsclub.com</a>.</p>
+</div>
+</section>
+
+<section class="section" id="calendar">
+<div class="wrap">
+<div class="section-head">
+<div class="eyebrow"><span class="dot"></span>Club Schedule</div>
+<h2>Kilgore Lions Club Calendar</h2>
+<p>Thursday lunches, guest speakers, Students of the Month, and special club events. This calendar reads the club master schedule, so the dates stay in one place.</p>
+</div>
+<div class="club-cal">
+<div class="club-cal-toolbar">
+<button type="button" class="club-cal-nav" id="club-cal-prev" aria-label="Previous month">&lsaquo;</button>
+<h3 id="club-cal-month">Loading calendar</h3>
+<button type="button" class="club-cal-nav" id="club-cal-next" aria-label="Next month">&rsaquo;</button>
+<button type="button" class="btn btn-outline club-cal-next-event" id="club-cal-next-event">Next Event</button>
+</div>
+<div class="club-cal-legend" aria-label="Calendar color legend">
+<span><i class="club-cal-dot lunch" aria-hidden="true"></i> Thursday Speaker</span>
+<span><i class="club-cal-dot students" aria-hidden="true"></i> Students of the Month</span>
+<span><i class="club-cal-dot special" aria-hidden="true"></i> Special Event</span>
+</div>
+<div class="club-cal-layout">
+<div>
+<div class="club-cal-dow" aria-hidden="true">
+<span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+</div>
+<div class="club-cal-grid" id="club-cal-grid" role="grid" aria-labelledby="club-cal-month"></div>
+</div>
+<div class="club-cal-detail" id="club-cal-detail" aria-live="polite">
+<p class="club-cal-detail-empty">Loading the club schedule&hellip;</p>
+</div>
+</div>
+<div class="club-cal-month-list">
+<h3 id="club-cal-list-title">Events this month</h3>
+<div id="club-cal-list"></div>
+</div>
+<div class="club-cal-footer">
+<button type="button" class="btn btn-outline js-open-subscribe">Subscribe to Calendar</button>
+</div>
+<p class="club-cal-status" id="club-cal-status" hidden></p>
+</div>
 </div>
 </section>
 
@@ -1290,6 +1474,7 @@ PO Box 1256<br>Kilgore, Texas 75663
 <div class="col">
 <h5>Visit</h5>
 <a href="#lunch">Thursday Lunch</a>
+<a href="#calendar">Calendar</a>
 <a href="#events">Events</a>
 <a href="#service">What We Do</a>
 <a href="#eyeglass-recycling">Eyeglass Recycling</a>
@@ -1959,6 +2144,503 @@ if (document.readyState === 'loading') {
 document.addEventListener('DOMContentLoaded', boot);
 } else {
 boot();
+}
+})();
+</script>
+
+<script>
+/* Club Calendar: /lions-calendar.ics is the single source of truth. */
+(function () {
+var FEED_URL = '/lions-calendar.ics';
+var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+var MONTHS_SHORT = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+var TZ = 'America/Chicago';
+
+var gridEl = document.getElementById('club-cal-grid');
+var monthEl = document.getElementById('club-cal-month');
+var detailEl = document.getElementById('club-cal-detail');
+var listEl = document.getElementById('club-cal-list');
+var listTitleEl = document.getElementById('club-cal-list-title');
+var statusEl = document.getElementById('club-cal-status');
+var prevBtn = document.getElementById('club-cal-prev');
+var nextBtn = document.getElementById('club-cal-next');
+var nextEventBtn = document.getElementById('club-cal-next-event');
+if (!gridEl || !monthEl || !detailEl || !listEl) return;
+
+var events = [];
+var viewYear = 2026;
+var viewMonth = 11;
+var selectedKey = '';
+
+function pad(n) { return n < 10 ? '0' + n : String(n); }
+function escapeHtml(text) {
+return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function unfoldIcs(text) {
+return String(text).replace(/\r\n/g, '\n').replace(/\r/g, '\n').replace(/\n[ \t]/g, '');
+}
+
+function unescapeIcs(value) {
+var out = '';
+var i;
+for (i = 0; i < value.length; i++) {
+if (value.charAt(i) === '\\' && i + 1 < value.length) {
+var next = value.charAt(i + 1);
+if (next === 'n' || next === 'N') out += '\n';
+else out += next;
+i += 1;
+} else {
+out += value.charAt(i);
+}
+}
+return out;
+}
+
+function parseIcsLine(line) {
+var colon = line.indexOf(':');
+if (colon < 0) return null;
+var left = line.slice(0, colon);
+var value = line.slice(colon + 1);
+var parts = left.split(';');
+var params = {};
+var i;
+for (i = 1; i < parts.length; i++) {
+var eq = parts[i].indexOf('=');
+if (eq > 0) params[parts[i].slice(0, eq).toUpperCase()] = parts[i].slice(eq + 1);
+}
+return { name: parts[0].toUpperCase(), params: params, value: value };
+}
+
+function tzParts(date, timeZone) {
+var fmt = new Intl.DateTimeFormat('en-US', {
+timeZone: timeZone, year: 'numeric', month: '2-digit', day: '2-digit',
+hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+});
+var map = {};
+fmt.formatToParts(date).forEach(function (part) { map[part.type] = part.value; });
+return {
+y: +map.year, m: +map.month - 1, d: +map.day,
+h: +map.hour, min: +map.minute, s: +map.second
+};
+}
+
+function zonedLocalToDate(y, m, d, h, min, s, timeZone) {
+var guess = Date.UTC(y, m, d, h, min, s);
+var i;
+for (i = 0; i < 4; i++) {
+var shown = tzParts(new Date(guess), timeZone);
+var shownUtc = Date.UTC(shown.y, shown.m, shown.d, shown.h, shown.min, shown.s);
+var wanted = Date.UTC(y, m, d, h, min, s);
+guess += wanted - shownUtc;
+}
+return new Date(guess);
+}
+
+function parseIcsDate(prop) {
+if (!prop || !prop.value) return null;
+var raw = prop.value.trim();
+var dateOnly = raw.length === 8 || (prop.params.VALUE && prop.params.VALUE.toUpperCase() === 'DATE');
+var y = +raw.slice(0, 4);
+var m = +raw.slice(4, 6) - 1;
+var d = +raw.slice(6, 8);
+var h = 0, min = 0, s = 0;
+if (!dateOnly && raw.length >= 15) {
+h = +raw.slice(9, 11);
+min = +raw.slice(11, 13);
+s = +raw.slice(13, 15);
+}
+var utc = /Z$/i.test(raw);
+var tzid = prop.params.TZID || TZ;
+var instant = utc ? new Date(Date.UTC(y, m, d, h, min, s)) : zonedLocalToDate(y, m, d, h, min, s, tzid);
+var wall = utc ? tzParts(instant, TZ) : { y: y, m: m, d: d, h: h, min: min, s: s };
+return {
+instant: instant,
+allDay: dateOnly,
+y: wall.y, m: wall.m, d: wall.d, h: wall.h, min: wall.min, s: wall.s,
+ymd: wall.y + '-' + pad(wall.m + 1) + '-' + pad(wall.d),
+tzid: utc ? 'UTC' : tzid,
+raw: raw
+};
+}
+
+function categorize(summary, categories) {
+var cats = String(categories || '').toUpperCase();
+var title = String(summary || '');
+if (cats.split(',').map(function (c) { return c.trim(); }).indexOf('EVENT') !== -1 || /chili luncheon/i.test(title)) {
+return 'special';
+}
+if (/students of the month/i.test(title)) return 'students';
+return 'lunch';
+}
+
+function categoryLabel(kind) {
+if (kind === 'special') return 'Special Event';
+if (kind === 'students') return 'Students of the Month';
+return 'Thursday Speaker';
+}
+
+function parseCalendar(text) {
+var unfolded = unfoldIcs(text);
+var lines = unfolded.split('\n');
+var parsed = [];
+var current = null;
+lines.forEach(function (line) {
+if (line === 'BEGIN:VEVENT') {
+current = {};
+return;
+}
+if (line === 'END:VEVENT') {
+if (current && current.DTSTART) {
+var start = parseIcsDate(current.DTSTART);
+var end = current.DTEND ? parseIcsDate(current.DTEND) : null;
+var summary = unescapeIcs(current.SUMMARY ? current.SUMMARY.value : 'Club event');
+var location = unescapeIcs(current.LOCATION ? current.LOCATION.value : '');
+var description = unescapeIcs(current.DESCRIPTION ? current.DESCRIPTION.value : '');
+var categories = unescapeIcs(current.CATEGORIES ? current.CATEGORIES.value : '');
+var uid = current.UID ? current.UID.value : ('event-' + start.ymd);
+parsed.push({
+uid: uid,
+summary: summary,
+location: location,
+description: description,
+categories: categories,
+kind: categorize(summary, categories),
+start: start,
+end: end,
+startMs: start.instant.getTime(),
+endMs: (end ? end.instant : start.instant).getTime(),
+raw: current
+});
+}
+current = null;
+return;
+}
+if (!current) return;
+var prop = parseIcsLine(line);
+if (!prop) return;
+if (prop.name === 'DTSTART' || prop.name === 'DTEND' || prop.name === 'SUMMARY' ||
+prop.name === 'LOCATION' || prop.name === 'DESCRIPTION' || prop.name === 'CATEGORIES' ||
+prop.name === 'UID' || prop.name === 'STATUS') {
+current[prop.name] = prop;
+}
+});
+parsed.sort(function (a, b) { return a.startMs - b.startMs; });
+return parsed;
+}
+
+function chicagoNowParts() {
+return tzParts(new Date(), TZ);
+}
+
+function isUpcoming(event, nowMs) {
+return event.endMs >= nowMs;
+}
+
+function monthHasUpcoming(year, month, nowMs) {
+return events.some(function (event) {
+return event.start.y === year && event.start.m === month && isUpcoming(event, nowMs);
+});
+}
+
+function nextUpcoming(nowMs) {
+var i;
+for (i = 0; i < events.length; i++) {
+if (isUpcoming(events[i], nowMs)) return events[i];
+}
+return null;
+}
+
+function eventsOnDay(year, month, day) {
+return events.filter(function (event) {
+return event.start.y === year && event.start.m === month && event.start.d === day;
+});
+}
+
+function eventsInMonth(year, month) {
+return events.filter(function (event) {
+return event.start.y === year && event.start.m === month;
+});
+}
+
+function formatTime(eventDate) {
+if (!eventDate || eventDate.allDay) return '';
+return new Intl.DateTimeFormat('en-US', {
+timeZone: TZ, hour: 'numeric', minute: '2-digit'
+}).format(eventDate.instant);
+}
+
+function formatWhen(event) {
+var dateLabel = new Intl.DateTimeFormat('en-US', {
+timeZone: TZ, weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
+}).format(event.start.instant);
+if (event.start.allDay) return dateLabel + ' · All day · Central Time';
+var startLabel = formatTime(event.start);
+var endLabel = event.end && !event.end.allDay ? formatTime(event.end) : '';
+return dateLabel + ' · ' + startLabel + (endLabel ? ' – ' + endLabel : '') + ' Central';
+}
+
+function shortTitle(summary) {
+return String(summary || '').replace(/^Kilgore Lions Club Lunch:\s*/i, '').replace(/^Kilgore Lions Club\s*/i, '');
+}
+
+function icsEscape(text) {
+return String(text).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/;/g, '\\;').replace(/,/g, '\\,');
+}
+function foldIcs(line) {
+if (line.length <= 75) return line;
+var out = line.slice(0, 75);
+var rest = line.slice(75);
+while (rest.length) {
+out += '\r\n ' + rest.slice(0, 74);
+rest = rest.slice(74);
+}
+return out;
+}
+function utcStamp(date) {
+return date.getUTCFullYear() + pad(date.getUTCMonth() + 1) + pad(date.getUTCDate()) + 'T' +
+pad(date.getUTCHours()) + pad(date.getUTCMinutes()) + pad(date.getUTCSeconds()) + 'Z';
+}
+function eventStamp(eventDate) {
+return eventDate.raw;
+}
+function buildEventIcs(event) {
+var lines = [
+'BEGIN:VCALENDAR',
+'VERSION:2.0',
+'PRODID:-//Kilgore Lions Club//Club Calendar//EN',
+'CALSCALE:GREGORIAN',
+'METHOD:PUBLISH',
+'BEGIN:VTIMEZONE',
+'TZID:America/Chicago',
+'BEGIN:DAYLIGHT',
+'TZOFFSETFROM:-0600',
+'TZOFFSETTO:-0500',
+'TZNAME:CDT',
+'DTSTART:19700308T020000',
+'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU',
+'END:DAYLIGHT',
+'BEGIN:STANDARD',
+'TZOFFSETFROM:-0500',
+'TZOFFSETTO:-0600',
+'TZNAME:CST',
+'DTSTART:19701101T020000',
+'RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU',
+'END:STANDARD',
+'END:VTIMEZONE',
+'BEGIN:VEVENT',
+'UID:' + event.uid,
+'DTSTAMP:' + utcStamp(new Date()),
+'DTSTART;TZID=America/Chicago:' + eventStamp(event.start),
+event.end ? 'DTEND;TZID=America/Chicago:' + eventStamp(event.end) : '',
+'SUMMARY:' + icsEscape(event.summary),
+'LOCATION:' + icsEscape(event.location),
+'DESCRIPTION:' + icsEscape(event.description),
+event.categories ? 'CATEGORIES:' + icsEscape(event.categories) : '',
+'END:VEVENT',
+'END:VCALENDAR'
+].filter(Boolean);
+return lines.map(foldIcs).join('\r\n') + '\r\n';
+}
+function downloadEvent(event) {
+var blob = new Blob([buildEventIcs(event)], { type: 'text/calendar;charset=utf-8' });
+var url = URL.createObjectURL(blob);
+var a = document.createElement('a');
+var slug = event.start.ymd + '-' + shortTitle(event.summary).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+a.href = url;
+a.download = 'kilgore-lions-' + slug + '.ics';
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+}
+
+function dayKey(year, month, day) {
+return year + '-' + pad(month + 1) + '-' + pad(day);
+}
+
+function renderDetail(dayEvents) {
+if (!dayEvents.length) {
+detailEl.innerHTML = '<p class="club-cal-detail-empty">Tap a day with a colored dot to see the event title, time, place, and an Add to Calendar button.</p>';
+return;
+}
+detailEl.innerHTML = dayEvents.map(function (event, index) {
+return '<article class="club-cal-detail-card"' + (index ? ' style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)"' : '') + '>' +
+'<div class="club-cal-kicker ' + event.kind + '"><i class="club-cal-dot ' + event.kind + '" aria-hidden="true"></i>' + escapeHtml(categoryLabel(event.kind)) + '</div>' +
+'<h3>' + escapeHtml(shortTitle(event.summary) || event.summary) + '</h3>' +
+'<p class="club-cal-meta"><strong>When</strong><br>' + escapeHtml(formatWhen(event)) + '</p>' +
+(event.location ? '<p class="club-cal-meta"><strong>Where</strong><br>' + escapeHtml(event.location) + '</p>' : '') +
+(event.description ? '<p class="club-cal-desc">' + escapeHtml(event.description) + '</p>' : '') +
+'<button type="button" class="btn btn-primary club-cal-add" data-uid="' + escapeHtml(event.uid) + '">Add to Calendar</button>' +
+'</article>';
+}).join('');
+detailEl.querySelectorAll('.club-cal-add').forEach(function (btn) {
+btn.addEventListener('click', function () {
+var uid = btn.getAttribute('data-uid');
+var match = events.filter(function (event) { return event.uid === uid; })[0];
+if (match) downloadEvent(match);
+});
+});
+}
+
+function selectDay(year, month, day, scrollDetail) {
+var dayEvents = eventsOnDay(year, month, day);
+if (!dayEvents.length) return;
+selectedKey = dayKey(year, month, day);
+render();
+if (scrollDetail && window.matchMedia('(max-width: 860px)').matches) {
+detailEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+}
+
+function renderGrid() {
+var today = chicagoNowParts();
+var firstWd = new Date(Date.UTC(viewYear, viewMonth, 1)).getUTCDay();
+var total = new Date(Date.UTC(viewYear, viewMonth + 1, 0)).getUTCDate();
+var html = '';
+var i;
+for (i = 0; i < firstWd; i++) html += '<div class="club-cal-day empty" aria-hidden="true"></div>';
+for (var d = 1; d <= total; d++) {
+var dayEvents = eventsOnDay(viewYear, viewMonth, d);
+var key = dayKey(viewYear, viewMonth, d);
+var classes = ['club-cal-day'];
+if (dayEvents.length) classes.push('has-event');
+if (today.y === viewYear && today.m === viewMonth && today.d === d) classes.push('today');
+if (selectedKey === key) classes.push('selected');
+var dots = dayEvents.map(function (event) {
+return '<i class="club-cal-dot ' + event.kind + '"></i>';
+}).join('');
+var label = MONTHS[viewMonth] + ' ' + d + ', ' + viewYear;
+if (dayEvents.length) {
+label += ': ' + dayEvents.map(function (event) { return shortTitle(event.summary); }).join('; ');
+html += '<button type="button" class="' + classes.join(' ') + '" data-day="' + d + '" aria-label="' + escapeHtml(label) + '"><span class="num">' + d + '</span><span class="club-cal-dots">' + dots + '</span></button>';
+} else {
+html += '<div class="' + classes.join(' ') + '" aria-label="' + escapeHtml(label) + '"><span class="num">' + d + '</span><span class="club-cal-dots"></span></div>';
+}
+}
+gridEl.innerHTML = html;
+gridEl.querySelectorAll('.club-cal-day.has-event').forEach(function (btn) {
+btn.addEventListener('click', function () {
+selectDay(viewYear, viewMonth, +btn.getAttribute('data-day'), true);
+});
+});
+}
+
+function renderList() {
+var monthEvents = eventsInMonth(viewYear, viewMonth);
+listTitleEl.textContent = 'Events in ' + MONTHS[viewMonth] + ' ' + viewYear;
+if (!monthEvents.length) {
+listEl.innerHTML = '<p class="club-cal-empty-month">No club events are posted for this month yet.</p>';
+return;
+}
+listEl.innerHTML = monthEvents.map(function (event) {
+var selected = selectedKey === event.start.ymd ? ' selected' : '';
+return '<button type="button" class="club-cal-event' + selected + '" data-day="' + event.start.d + '">' +
+'<span class="when"><span class="mon">' + MONTHS_SHORT[event.start.m] + '</span><span class="num">' + event.start.d + '</span></span>' +
+'<span><h4>' + escapeHtml(shortTitle(event.summary) || event.summary) + '</h4>' +
+'<p>' + escapeHtml(formatWhen(event)) + '</p></span>' +
+'<span class="club-cal-badge ' + event.kind + '">' + escapeHtml(categoryLabel(event.kind)) + '</span>' +
+'</button>';
+}).join('');
+listEl.querySelectorAll('.club-cal-event').forEach(function (btn) {
+btn.addEventListener('click', function () {
+selectDay(viewYear, viewMonth, +btn.getAttribute('data-day'), true);
+});
+});
+}
+
+function render() {
+monthEl.textContent = MONTHS[viewMonth] + ' ' + viewYear;
+renderGrid();
+renderList();
+var selectedEvents = [];
+if (selectedKey) {
+var bits = selectedKey.split('-');
+selectedEvents = eventsOnDay(+bits[0], +bits[1] - 1, +bits[2]);
+if (!(+bits[0] === viewYear && +bits[1] - 1 === viewMonth)) selectedEvents = [];
+}
+if (!selectedEvents.length) {
+var monthEvents = eventsInMonth(viewYear, viewMonth);
+var nowMs = Date.now();
+var upcoming = monthEvents.filter(function (event) { return isUpcoming(event, nowMs); })[0] || monthEvents[0];
+if (upcoming) {
+selectedKey = upcoming.start.ymd;
+selectedEvents = eventsOnDay(upcoming.start.y, upcoming.start.m, upcoming.start.d);
+renderGrid();
+renderList();
+}
+}
+renderDetail(selectedEvents);
+}
+
+function goToEvent(event) {
+if (!event) return;
+viewYear = event.start.y;
+viewMonth = event.start.m;
+selectedKey = event.start.ymd;
+render();
+}
+
+function chooseStartMonth() {
+var now = chicagoNowParts();
+var nowMs = Date.now();
+viewYear = now.y;
+viewMonth = now.m;
+if (monthHasUpcoming(viewYear, viewMonth, nowMs)) return;
+var next = nextUpcoming(nowMs);
+if (next) {
+viewYear = next.start.y;
+viewMonth = next.start.m;
+}
+}
+
+function showStatus(message) {
+if (!statusEl) return;
+statusEl.hidden = !message;
+statusEl.textContent = message || '';
+}
+
+function bootCalendar() {
+chooseStartMonth();
+monthEl.textContent = 'Loading calendar';
+fetch(FEED_URL, { cache: 'no-cache' }).then(function (res) {
+if (!res.ok) throw new Error('Calendar feed returned ' + res.status);
+return res.text();
+}).then(function (text) {
+events = parseCalendar(text);
+if (!events.length) throw new Error('No events found in the calendar feed');
+chooseStartMonth();
+selectedKey = '';
+showStatus('');
+render();
+}).catch(function () {
+showStatus('The club calendar could not be loaded just now. Please refresh the page, or use Subscribe to Calendar to add the schedule to your phone.');
+detailEl.innerHTML = '<p class="club-cal-detail-empty">Calendar details will appear here once the schedule loads.</p>';
+listEl.innerHTML = '';
+});
+}
+
+prevBtn.addEventListener('click', function () {
+viewMonth -= 1;
+if (viewMonth < 0) { viewMonth = 11; viewYear -= 1; }
+selectedKey = '';
+render();
+});
+nextBtn.addEventListener('click', function () {
+viewMonth += 1;
+if (viewMonth > 11) { viewMonth = 0; viewYear += 1; }
+selectedKey = '';
+render();
+});
+nextEventBtn.addEventListener('click', function () {
+var next = nextUpcoming(Date.now());
+if (next) goToEvent(next);
+});
+
+if (document.readyState === 'loading') {
+document.addEventListener('DOMContentLoaded', bootCalendar);
+} else {
+bootCalendar();
 }
 })();
 </script>
