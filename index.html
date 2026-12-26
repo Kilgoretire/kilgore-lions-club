@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kilgore Lions Club | We Serve — Kilgore, Texas since 1931</title>
+<title>Kilgore Lions Club | We Serve, Kilgore, Texas since 1931</title>
 <meta name="description" content="The Kilgore Lions Club has served Kilgore, Texas since 1931. Lunch every Thursday at noon. Bingo Night, Oktoberfest, and the Halloween Carnival. Visitors always welcome.">
 <meta property="og:title" content="Kilgore Lions Club">
 <meta property="og:description" content="Serving Kilgore, Texas since 1931. Lunch every Thursday at noon. New faces always welcome at the table.">
@@ -97,14 +97,14 @@ backdrop-filter: blur(8px);
 border-bottom: 1px solid var(--line);
 }
 .nav-inner {
-max-width: 1080px; margin: 0 auto; padding: 10px 28px;
+max-width: 1180px; margin: 0 auto; padding: 10px 28px;
 display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
 .brand {
 display: flex; align-items: center; gap: 12px;
 font-family: 'Fraunces', serif; font-weight: 700; font-size: 19px;
 color: var(--blue-ink); text-decoration: none; line-height: 1.1;
-white-space: nowrap; margin-right: 20px;
+white-space: nowrap; margin-right: 16px;
 }
 .brand img { width: 50px; height: 50px; object-fit: contain; }
 .brand small {
@@ -112,7 +112,7 @@ display: block; font-family: 'Public Sans', sans-serif;
 font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
 text-transform: uppercase; color: var(--gold-deep);
 }
-nav ul { list-style: none; display: flex; gap: 20px; }
+nav ul { list-style: none; display: flex; gap: 14px; }
 nav a.nav-link { text-decoration: none; font-weight: 600; font-size: 14.5px; color: var(--ink); white-space: nowrap; }
 nav a.nav-link:hover { color: var(--blue); }
 .nav-cta {
@@ -129,7 +129,27 @@ text-decoration: none; font-size: 15px; white-space: nowrap;
 box-shadow: 0 1px 0 rgba(0,0,0,0.06);
 }
 .nav-give:hover { background: #FFDE55; }
-@media (max-width: 1100px) { nav ul.nav-links { display: none; } }
+.nav-toggle {
+display: none; align-items: center; justify-content: center;
+min-width: 44px; height: 40px; padding: 0 12px;
+border: 1.5px solid var(--line); border-radius: 6px;
+background: var(--paper); color: var(--blue-ink);
+font-family: inherit; font-weight: 800; font-size: 14px; cursor: pointer;
+}
+.nav-toggle:hover, .nav-toggle:focus { border-color: var(--blue); color: var(--blue); }
+@media (max-width: 1180px) {
+.nav-toggle { display: inline-flex; }
+nav ul.nav-links { display: none; }
+nav.nav-open ul.nav-links {
+display: flex; flex-direction: column; gap: 4px;
+position: absolute; left: 0; right: 0; top: 100%;
+background: rgba(250,246,236,0.98); border-bottom: 1px solid var(--line);
+padding: 10px 28px 16px; z-index: 60;
+}
+nav.nav-open ul.nav-links a.nav-link {
+display: block; padding: 10px 4px; font-size: 16px;
+}
+}
 @media (max-width: 620px) {
 .nav-cta { display: none; }
 .brand small { display: none; }
@@ -762,14 +782,17 @@ display: grid; grid-template-columns: 1.15fr 1fr; gap: 36px; align-items: center
 .join-box { background: rgba(255,255,255,0.11); border: 1px solid rgba(255,255,255,0.24); border-radius: 12px; padding: 24px; }
 .join-box h4 { font-family: 'Fraunces', serif; color: #fff; font-size: 18px; margin-bottom: 10px; }
 .join-box p { font-size: 14.5px; margin-bottom: 16px; }
-.join-box a.join-fb {
+.join-box a.join-fb, .join-box a.join-secondary-link {
 color: #fff; font-weight: 700; text-decoration: underline;
 text-decoration-color: var(--gold); text-decoration-thickness: 2px;
 text-underline-offset: 3px;
 }
-.join-box a.join-fb:hover, .join-box a.join-fb:focus {
+.join-box a.join-fb:hover, .join-box a.join-fb:focus,
+.join-box a.join-secondary-link:hover, .join-box a.join-secondary-link:focus {
 color: #fff; text-decoration-color: #FFDE55;
 }
+.join-box .btn { display: inline-block; }
+.join-secondary { margin: 14px 0 0; font-size: 14.5px; }
 @media (max-width: 800px) { .join { grid-template-columns: 1fr; padding: 30px; } }
 .join-video { max-width: 760px; margin: 32px auto 0; }
 .join-video video { width: 100%; display: block; border-radius: 14px; border: 1px solid var(--line); background: #000; }
@@ -817,6 +840,54 @@ footer .col a:hover { color: var(--blue); }
 .legal { text-align: center; font-size: 12px; color: var(--ink-soft); margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
 body.modal-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- NEWSLETTER ---------- */
+#newsletter { scroll-margin-top: 84px; }
+.newsletter-grid {
+display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 24px; align-items: start;
+}
+.newsletter-card {
+background: var(--paper); border: 1px solid var(--line);
+border-radius: 14px; padding: 28px 26px 26px;
+}
+.newsletter-card h3 { font-size: 24px; margin-bottom: 8px; }
+.newsletter-card > p { color: var(--ink-soft); font-size: 16px; margin-bottom: 18px; }
+.newsletter-form .btn { width: 100%; text-align: center; margin-top: 4px; }
+.newsletter-privacy {
+margin: 14px 0 0; font-size: 14px; font-weight: 600; color: var(--ink-soft);
+}
+.newsletter-status { margin-top: 14px; }
+.newsletter-status[hidden], .newsletter-form[hidden] { display: none; }
+.newsletter-error {
+background: #FDECEC; border: 1px solid #C2410C; border-radius: 10px;
+padding: 14px 16px; color: #9B1C1C; font-size: 16px; font-weight: 600;
+}
+.newsletter-archive-list { list-style: none; display: grid; gap: 12px; }
+.newsletter-issue {
+background: var(--cream); border: 1px solid var(--line);
+border-left: 6px solid var(--gold); border-radius: 12px; padding: 16px 18px;
+}
+.newsletter-issue-kicker {
+font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em;
+text-transform: uppercase; color: var(--gold-deep); margin-bottom: 6px;
+}
+.newsletter-issue h4 { font-size: 20px; margin-bottom: 6px; }
+.newsletter-issue p { color: var(--ink-soft); font-size: 15.5px; }
+.newsletter-issue-note {
+display: inline-block; margin-top: 10px; background: var(--gold); color: var(--blue-ink);
+font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+padding: 5px 10px; border-radius: 100px;
+}
+.newsletter-issue a {
+display: inline-block; margin-top: 10px; color: var(--blue); font-weight: 700;
+font-size: 15px; text-decoration: none;
+}
+.newsletter-issue a:hover { text-decoration: underline; }
+@media (max-width: 800px) {
+.newsletter-grid { grid-template-columns: 1fr; }
+.newsletter-card { padding: 22px 18px 20px; }
+#newsletter .section-head h2 { font-size: 30px; }
+}
 </style>
 </head>
 <body>
@@ -841,15 +912,17 @@ body.modal-open { overflow: hidden; }
 <img class="emblem" alt="Lions Clubs International emblem" src="./lci-emblem.png">
 <span>Kilgore Lions Club<small>Kilgore, Texas · Since 1931</small></span>
 </a>
-<ul class="nav-links">
+<ul class="nav-links" id="site-nav-links">
 <li><a class="nav-link" href="#lunches">Thursday Lunch</a></li>
 <li><a class="nav-link" href="#calendar">Calendar</a></li>
+<li><a class="nav-link" href="#newsletter">Newsletter</a></li>
 <li><a class="nav-link" href="#events">Events</a></li>
 <li><a class="nav-link" href="#service">What We Do</a></li>
 <li><a class="nav-link" href="#give">Give</a></li>
 <li><a class="nav-link" href="#join">Join Us</a></li>
 </ul>
 <div class="nav-actions">
+<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav-links">Menu</button>
 <a href="https://www.paypal.com/donate/?hosted_button_id=FU5EFC6DERBBW" target="_blank" rel="noopener" class="nav-give">Donate</a>
 <a href="#join" class="nav-cta">Visit a Meeting</a>
 </div>
@@ -864,15 +937,15 @@ body.modal-open { overflow: hidden; }
 <p class="lede">For <span data-club-years>95</span> years the Kilgore Lions Club has brought neighbors together over lunch, raised money that stays right here in town, and put in the work our community needs. New faces are always welcome at the table.</p>
 <div class="hero-actions">
 <a href="https://www.paypal.com/donate/?hosted_button_id=FU5EFC6DERBBW" target="_blank" rel="noopener" class="btn btn-gold btn-give">Donate to the Club</a>
-<a href="#lunch" class="btn btn-primary">Come to Thursday Lunch</a>
-<button type="button" class="btn btn-outline js-open-guest">Visit as a Guest</button>
+<button type="button" class="btn btn-primary js-open-guest">Visit as a Guest</button>
+<a href="#newsletter" class="btn btn-outline">Get the Newsletter</a>
 </div>
-<p class="hero-guest-note">First-time guests eat free. Regular Thursday lunch is $15.</p>
+<p class="hero-guest-note">First time guests eat free. Regular Thursday lunch is $15.</p>
 <p class="hero-give-note">PayPal or Venmo</p>
 </div>
 <div class="hero-badge">
 <img alt="Lions Clubs International emblem" src="./lci-emblem.png">
-<div class="cap"><span data-club-years>95</span> Years of Service · 1931–<span data-current-year>2026</span></div>
+<div class="cap"><span data-club-years>95</span> Years of Service · 1931 to <span data-current-year>2026</span></div>
 </div>
 </div>
 </header>
@@ -884,13 +957,13 @@ body.modal-open { overflow: hidden; }
 <div class="join">
 <div>
 <h2>Ready to join us?</h2>
-<p>Show up to a Thursday lunch. No commitment needed to come try it out. First-time guests eat free — the club picks up the tab. Bring a friend, bring an appetite, and see whether this is your kind of room. Most of our members walked in exactly the same way.</p>
-<p style="margin-top:18px"><button type="button" class="btn btn-gold js-open-guest">Visit as a Guest</button></p>
+<p>New members are welcome. Most of our Lions started by showing up, meeting the club, and finding a place to serve.</p>
 </div>
 <div class="join-box">
 <h4>Stay in the loop</h4>
-<p>Join our GroupMe for weekly menu reminders and event updates, sent straight to your phone. Or <a class="join-fb" href="https://www.facebook.com/KilgoreLionsClub" target="_blank" rel="noopener">find us on Facebook</a>.</p>
-<a href="https://groupme.com/join_group/116471191/upNUgMLu" target="_blank" rel="noopener" class="btn btn-gold">Join Our GroupMe</a>
+<p>Subscribe to our free newsletter for Thursday speakers, club service projects, and events around Kilgore. Email is easy to check, and you do not need an app.</p>
+<a href="#newsletter" class="btn btn-gold">Subscribe to Our Free Newsletter</a>
+<p class="join-secondary">You can also follow us on <a class="join-secondary-link" href="https://www.facebook.com/KilgoreLionsClub" target="_blank" rel="noopener">Facebook</a> or join our member <a class="join-secondary-link" href="https://groupme.com/join_group/116471191/upNUgMLu" target="_blank" rel="noopener">GroupMe</a>.</p>
 </div>
 </div>
 <div class="join-video">
@@ -925,7 +998,7 @@ Your browser does not support the video tag. <a href="./member-story.mp4">Watch 
 <div class="section-head">
 <div class="eyebrow"><span class="dot"></span>Thursdays at Noon</div>
 <h2>Upcoming Lunches</h2>
-<p>307 N. Rusk Street, home cooked every week. First-time guests eat free; regular Thursday lunch is $15 per person. You do not have to be a member to eat with us — guests are always welcome, so bring a friend.</p>
+<p>307 N. Rusk Street, home cooked every week. First time guests eat free. Regular Thursday lunch is $15 per person. You do not have to be a member to eat with us. Guests are always welcome, so bring a friend.</p>
 <div class="lunch-head-actions">
 <button type="button" class="btn btn-primary js-open-speaker">Request a Date to Speak</button>
 <button type="button" class="btn btn-outline js-open-guest">Visit as a Guest</button>
@@ -933,118 +1006,6 @@ Your browser does not support the video tag. <a href="./member-story.mp4">Watch 
 </div>
 </div>
 <div class="lunch-list">
-<article class="lunch-row" data-date="2026-08-27">
-<div class="lunch-date"><span class="mon">AUG</span><span class="num">27</span></div>
-<div class="lunch-body">
-<h4>Willie Gooden<span class="org">Kilgore College Football Coach</span></h4>
-<p class="menu">Menu coming soon.</p>
-</div>
-</article>
-<article class="lunch-row" data-date="2026-09-03">
-<div class="lunch-date"><span class="mon">SEP</span><span class="num">3</span></div>
-<div class="lunch-body">
-<h4>Grace Henderson, LPC<span class="org">Executive Director, Operation True North</span></h4>
-<p class="menu">Menu coming soon.</p>
-</div>
-</article>
-<article class="lunch-row" data-date="2026-09-10">
-<div class="lunch-date"><span class="mon">SEP</span><span class="num">10</span></div>
-<div class="lunch-body">
-<h4>Charlie &ldquo;Snow Ball&rdquo; Walker<span class="org">SAFFE Day</span></h4>
-<p class="menu">Menu coming soon.</p>
-</div>
-</article>
-<article class="lunch-row" data-date="2026-09-17">
-<div class="lunch-date"><span class="mon">SEP</span><span class="num">17</span></div>
-<div class="lunch-body">
-<h4>Stephanie Williams<span class="org">Kilgore College Women&rsquo;s Basketball Coach</span></h4>
-<p class="menu">Menu coming soon.</p>
-</div>
-</article>
-<article class="lunch-row" data-date="2026-09-24">
-<div class="lunch-date"><span class="mon">SEP</span><span class="num">24</span></div>
-<div class="lunch-body">
-<h4>Students of the Month</h4>
-<p class="menu">Menu coming soon.</p>
-</div>
-</article>
-<article class="lunch-row" data-date="2026-10-01">
-<div class="lunch-date"><span class="mon">OCT</span><span class="num">1</span></div>
-<div class="lunch-body">
-<h4>Jonny Ferguson<span class="org">Retired Equipment Specialist, NASA</span></h4>
-<p class="menu">Menu coming soon.</p>
-</div>
-</article>
-<article class="lunch-row" data-date="2026-10-08">
-<div class="lunch-date"><span class="mon">OCT</span><span class="num">8</span></div>
-<div class="lunch-body">
-<h4>Randy Seitz<span class="org">Director, Kilgore Economic Development Corporation</span></h4>
-<p class="menu">Menu coming soon.</p>
-</div>
-</article>
-<article class="lunch-row pending" data-date="2026-10-15">
-<div class="lunch-date"><span class="mon">OCT</span><span class="num">15</span></div>
-<div class="lunch-body">
-<h4>Guest speaker to be announced</h4>
-<p class="menu">Menu coming soon.</p>
-</div>
-</article>
-<article class="lunch-row" data-date="2026-10-22">
-<div class="lunch-date"><span class="mon">OCT</span><span class="num">22</span></div>
-<div class="lunch-body">
-<h4>No lunch this week<span class="org">East Texas Oilmen&rsquo;s Chili Cook-Off downtown</span></h4>
-<p class="menu">World&rsquo;s Richest Acre, Downtown Kilgore. The whole town will be there, so we are taking the week off.</p>
-</div>
-</article>
-<article class="lunch-row" data-date="2026-10-29">
-<div class="lunch-date"><span class="mon">OCT</span><span class="num">29</span></div>
-<div class="lunch-body">
-<h4>Students of the Month</h4>
-<p class="menu">Menu coming soon.</p>
-</div>
-</article>
-<article class="lunch-row" data-date="2026-11-05">
-<div class="lunch-date"><span class="mon">NOV</span><span class="num">5</span></div>
-<div class="lunch-body">
-<h4>No regular lunch this week<span class="org">Join us at the Coat Drive instead</span></h4>
-<p class="menu">CUTX Credit Union, 110 Midtown Plaza, 11:00 AM&ndash;1:00 PM. Food truck on site, new coat donations welcome.</p>
-</div>
-</article>
-<article class="lunch-row" data-date="2026-11-12">
-<div class="lunch-date"><span class="mon">NOV</span><span class="num">12</span></div>
-<div class="lunch-body">
-<h4>Lion Wayne Barton, CPA<span class="org">Texas Lions Camp</span></h4>
-<p class="menu">Menu coming soon.</p>
-</div>
-</article>
-<article class="lunch-row" data-date="2026-11-19">
-<div class="lunch-date"><span class="mon">NOV</span><span class="num">19</span></div>
-<div class="lunch-body">
-<h4>Chief Andre Belaski &amp; Jessica Copeland<span class="org">Kilgore College</span></h4>
-<p class="menu">Menu coming soon.</p>
-</div>
-</article>
-<article class="lunch-row" data-date="2026-12-03">
-<div class="lunch-date"><span class="mon">DEC</span><span class="num">3</span></div>
-<div class="lunch-body">
-<h4>Open Date<span class="org">Guest speaker wanted</span></h4>
-<p class="menu">Would you like to speak to the club? Email <a href="mailto:info@kilgorelionsclub.org">info@kilgorelionsclub.org</a>.</p>
-</div>
-</article>
-<article class="lunch-row" data-date="2026-12-10">
-<div class="lunch-date"><span class="mon">DEC</span><span class="num">10</span></div>
-<div class="lunch-body">
-<h4>Open Date<span class="org">Guest speaker wanted</span></h4>
-<p class="menu">Would you like to speak to the club? Email <a href="mailto:info@kilgorelionsclub.org">info@kilgorelionsclub.org</a>.</p>
-</div>
-</article>
-<article class="lunch-row" data-date="2026-12-17">
-<div class="lunch-date"><span class="mon">DEC</span><span class="num">17</span></div>
-<div class="lunch-body">
-<h4>Christmas Food Drive<span class="org">Details coming soon</span></h4>
-<p class="menu">Menu coming soon.</p>
-</div>
-</article>
 <article class="lunch-row" data-date="2027-01-07">
 <div class="lunch-date"><span class="mon">JAN</span><span class="num">7</span></div>
 <div class="lunch-body">
@@ -1113,6 +1074,60 @@ Your browser does not support the video tag. <a href="./member-story.mp4">Watch 
 </div>
 </section>
 
+<section class="section section-alt" id="newsletter">
+<div class="wrap">
+<div class="section-head">
+<div class="eyebrow"><span class="dot"></span>Stay Informed</div>
+<h2>Kilgore Lions Club Newsletter</h2>
+<p>Twice a month updates on Thursday speakers, club service projects, Texas Lions news, and events around Kilgore.</p>
+</div>
+<div class="newsletter-grid">
+<div class="newsletter-card">
+<h3>Subscribe Free</h3>
+<p>Get the Kilgore Lions Club Newsletter in your inbox.</p>
+<form class="newsletter-form" id="newsletter-form" novalidate>
+<div class="field">
+<label for="newsletter-name">Full Name <span aria-hidden="true">*</span></label>
+<input id="newsletter-name" name="name" type="text" autocomplete="name" required>
+</div>
+<div class="field">
+<label for="newsletter-email">Email Address <span aria-hidden="true">*</span></label>
+<input id="newsletter-email" name="email" type="email" autocomplete="email" required>
+</div>
+<input type="hidden" id="newsletter-source" name="source" value="Website">
+<input type="hidden" id="newsletter-subscribed-at" name="subscribed_at" value="">
+<p class="field-error" id="newsletter-form-error" aria-live="polite"></p>
+<button type="submit" class="btn btn-primary" id="newsletter-submit">Subscribe Free</button>
+</form>
+<div class="form-success newsletter-status" id="newsletter-success" hidden>Thank you! You are subscribed to the Kilgore Lions Club Newsletter.</div>
+<div class="newsletter-error newsletter-status" id="newsletter-error" hidden>We could not subscribe you just now. Please try again in a moment, or email info@kilgorelionsclub.com.</div>
+<p class="newsletter-privacy">Twice a month on the 1st and 15th. Unsubscribe anytime.</p>
+</div>
+<div class="newsletter-card newsletter-archive">
+<h3>Latest Issue and Archive</h3>
+<p>Past issues will appear here as soon as they are published.</p>
+<ul class="newsletter-archive-list" id="newsletter-archive">
+<li class="newsletter-issue">
+<p class="newsletter-issue-kicker">Issue 1</p>
+<h4>Early January 2027</h4>
+<p>The first Kilgore Lions Club Newsletter is coming January 1, 2027.</p>
+<span class="newsletter-issue-note">Coming January 1, 2027</span>
+</li>
+<!--
+Add a published issue by linking a PDF in /newsletters/, for example:
+<li class="newsletter-issue">
+<p class="newsletter-issue-kicker">Issue 1</p>
+<h4>Early January 2027</h4>
+<p>Thursday speakers, club service, and Kilgore events.</p>
+<a href="./newsletters/issue-1.pdf">Read Issue 1 PDF</a>
+</li>
+-->
+</ul>
+</div>
+</div>
+</div>
+</section>
+
 <section class="section" id="events">
 <div class="wrap">
 <div class="section-head">
@@ -1155,7 +1170,7 @@ Your browser does not support the video tag. <a href="./member-story.mp4">Watch 
 <div class="event-card photo">
 <img alt="Kilgore Lions Club members and American Exchange Students gathered around a table with a blue Lions Club tablecloth and a flag display" src="./exchange-students.jpg">
 <div class="body">
-<div class="month">June–July</div>
+<div class="month">June and July</div>
 <h4>American Exchange Students</h4>
 <p>Kilgore Lions Club hosts American Exchange Students each summer.</p>
 <a class="more-link" href="https://kilgorenewsherald.com/2025/07/28/07162025_knh_news_aep/" target="_blank" rel="noopener">Learn more →</a>
@@ -1285,12 +1300,12 @@ Your browser does not support the video tag. <a href="./member-story.mp4">Watch 
 <div class="wrap">
 <div class="section-head">
 <div class="eyebrow"><span class="dot"></span>Our People</div>
-<h2>The 2026–2027 Board</h2>
+<h2>The 2026 to 2027 Board</h2>
 <p>Neighbors, business owners, retirees, and volunteers. This is who keeps the lights on.</p>
 </div>
 <figure class="board-figure">
 <img alt="The Kilgore Lions Club board and members for 2026 to 2027, gathered at the club hall" src="./board-2026-2027.jpg">
-<figcaption>Kilgore Lions Club board and members, 2026–2027.</figcaption>
+<figcaption>Kilgore Lions Club board and members, 2026 to 2027.</figcaption>
 </figure>
 </div>
 </section>
@@ -1301,10 +1316,10 @@ Your browser does not support the video tag. <a href="./member-story.mp4">Watch 
 <div>
 <div class="eyebrow"><span class="dot"></span>Support the Club</div>
 <h2>Give to the Kilgore Lions Club</h2>
-<p>Your gift goes straight back into Kilgore &mdash; our students, our schools, and neighbors our members know by name. Give once, or set up a monthly gift that keeps working all year long.</p>
+<p>Your gift goes straight back into Kilgore, including our students, our schools, and neighbors our members know by name. Give once, or set up a monthly gift that keeps working all year long.</p>
 <div class="give-actions">
 <a href="https://www.paypal.com/donate/?hosted_button_id=FU5EFC6DERBBW" target="_blank" rel="noopener" class="btn btn-gold">Donate Now</a>
-<span class="give-methods">PayPal or Venmo &mdash; both on the same page</span>
+<span class="give-methods">PayPal or Venmo, both on the same page</span>
 </div>
 <p class="give-fine">Donations are received by Kilgore Lions Club Charities Inc.</p>
 </div>
@@ -1325,7 +1340,7 @@ Your browser does not support the video tag. <a href="./member-story.mp4">Watch 
 <button type="button" class="modal-close" data-close-modal aria-label="Close guest visit details">&times;</button>
 <h2 id="guest-modal-title">Visit as a Guest</h2>
 <p class="modal-lede">First time at Thursday lunch? You are welcome at the table. Here is what to expect.</p>
-<div class="guest-free"><strong>First-time guests eat free.</strong> The Kilgore Lions Club picks up the tab for your first visit. Regular Thursday lunch is $15 per person.</div>
+<div class="guest-free"><strong>First time guests eat free.</strong> The Kilgore Lions Club picks up the tab for your first visit. Regular Thursday lunch is $15 per person.</div>
 <div class="guest-facts">
 <div class="guest-fact"><strong>When</strong><span>Thursdays at 12:00 PM Central, wrapped up by 1:00 PM</span></div>
 <div class="guest-fact"><strong>Where</strong><span>Kilgore Lions Club, 307 N. Rusk Street, Kilgore, TX 75662</span></div>
@@ -1355,7 +1370,7 @@ Your browser does not support the video tag. <a href="./member-story.mp4">Watch 
 <button type="submit" class="btn btn-primary" id="guest-submit">Let Us Know You&rsquo;re Coming</button>
 </div>
 </form>
-<div class="form-success" id="guest-success" hidden>You&rsquo;re on the list! Just come to 307 N. Rusk Street by noon — your first lunch is on us.</div>
+<div class="form-success" id="guest-success" hidden>You&rsquo;re on the list! Just come to 307 N. Rusk Street by noon. Your first lunch is on us.</div>
 <div class="form-fallback" id="guest-fallback" hidden>
 <p>The signup form could not send just now. You can email us instead:</p>
 <p><a class="btn btn-outline" id="guest-mailto-fallback" href="mailto:info@kilgorelionsclub.com,tojones@cutx.org">Email info@kilgorelionsclub.com</a></p>
@@ -1466,7 +1481,7 @@ PO Box 1256<br>Kilgore, Texas 75663
 </div>
 <div class="addr">
 <h6>Email Us</h6>
-<a class="mail-link" href="mailto:info@kilgorelionsclub.org">info@kilgorelionsclub.org</a>
+<a class="mail-link" href="mailto:info@kilgorelionsclub.com">info@kilgorelionsclub.com</a>
 </div>
 </div>
 </div>
@@ -1475,6 +1490,7 @@ PO Box 1256<br>Kilgore, Texas 75663
 <h5>Visit</h5>
 <a href="#lunch">Thursday Lunch</a>
 <a href="#calendar">Calendar</a>
+<a href="#newsletter">Newsletter</a>
 <a href="#events">Events</a>
 <a href="#service">What We Do</a>
 <a href="#eyeglass-recycling">Eyeglass Recycling</a>
@@ -1482,9 +1498,10 @@ PO Box 1256<br>Kilgore, Texas 75663
 </div>
 <div class="col">
 <h5>Connect</h5>
+<a href="#newsletter">Newsletter</a>
 <a href="https://www.facebook.com/KilgoreLionsClub" target="_blank" rel="noopener">Facebook</a>
 <a href="https://groupme.com/join_group/116471191/upNUgMLu" target="_blank" rel="noopener">GroupMe</a>
-<a href="mailto:info@kilgorelionsclub.org">Contact Us</a>
+<a href="mailto:info@kilgorelionsclub.com">Contact Us</a>
 </div>
 </div>
 </div>
@@ -1548,7 +1565,7 @@ if (body) body.insertBefore(badge, body.firstChild);
 } else {
 var empty = document.createElement('p');
 empty.className = 'lunch-empty';
-empty.innerHTML = 'The next round of lunch dates is being scheduled. We still meet every Thursday at noon — join our <a href="https://groupme.com/join_group/116471191/upNUgMLu" target="_blank" rel="noopener">GroupMe</a> for the weekly reminder.';
+empty.innerHTML = 'The next round of lunch dates is being scheduled. We still meet every Thursday at noon. Join our <a href="https://groupme.com/join_group/116471191/upNUgMLu" target="_blank" rel="noopener">GroupMe</a> for the weekly reminder.';
 list.parentNode.insertBefore(empty, list.nextSibling);
 }
 }
@@ -1627,7 +1644,7 @@ var org = clone.querySelector('.org');
 var orgText = org ? org.textContent.replace(/\s+/g, ' ').trim() : '';
 if (org) org.parentNode.removeChild(org);
 var name = clone.textContent.replace(/\s+/g, ' ').trim() || 'Thursday Lunch';
-return orgText ? name + ' — ' + orgText : name;
+return orgText ? name + ', ' + orgText : name;
 }
 function bookedMap() {
 var map = {};
@@ -2377,7 +2394,7 @@ timeZone: TZ, weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
 if (event.start.allDay) return dateLabel + ' · All day · Central Time';
 var startLabel = formatTime(event.start);
 var endLabel = event.end && !event.end.allDay ? formatTime(event.end) : '';
-return dateLabel + ' · ' + startLabel + (endLabel ? ' – ' + endLabel : '') + ' Central';
+return dateLabel + ' · ' + startLabel + (endLabel ? ' to ' + endLabel : '') + ' Central';
 }
 
 function shortTitle(summary) {
@@ -2642,6 +2659,182 @@ document.addEventListener('DOMContentLoaded', bootCalendar);
 } else {
 bootCalendar();
 }
+})();
+</script>
+
+<script>
+/* Newsletter signup: FormSubmit AJAX, source tracking, and Central Time stamp. */
+(function () {
+var form = document.getElementById('newsletter-form');
+var nameInput = document.getElementById('newsletter-name');
+var emailInput = document.getElementById('newsletter-email');
+var sourceInput = document.getElementById('newsletter-source');
+var subscribedAtInput = document.getElementById('newsletter-subscribed-at');
+var errorEl = document.getElementById('newsletter-form-error');
+var submitBtn = document.getElementById('newsletter-submit');
+var successEl = document.getElementById('newsletter-success');
+var failEl = document.getElementById('newsletter-error');
+if (!form || !nameInput || !emailInput || !sourceInput || !submitBtn) return;
+
+function readSrcParam() {
+var search = window.location.search || '';
+var hash = window.location.hash || '';
+var raw = '';
+try {
+raw = new URLSearchParams(search).get('src') || '';
+} catch (e) { raw = ''; }
+if (!raw && hash.indexOf('?') !== -1) {
+try {
+raw = new URLSearchParams(hash.slice(hash.indexOf('?') + 1)).get('src') || '';
+} catch (e2) { raw = ''; }
+}
+return String(raw || '').trim();
+}
+
+function cleanSourceLabel(raw) {
+var cleaned = String(raw || '').replace(/[^a-zA-Z0-9 _-]/g, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+if (!cleaned) return 'Website';
+return cleaned.split(' ').map(function (word) {
+if (!word) return '';
+return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+}).join(' ');
+}
+
+var capturedSrc = readSrcParam();
+
+function newsletterSource() {
+return cleanSourceLabel(capturedSrc || readSrcParam());
+}
+
+function isNewsletterHash() {
+var hash = window.location.hash || '';
+return hash === '#newsletter' || hash.indexOf('#newsletter?') === 0;
+}
+
+function normalizeNewsletterHash() {
+if ((window.location.hash || '').indexOf('#newsletter?') !== 0) return;
+capturedSrc = readSrcParam() || capturedSrc;
+if (window.history && history.replaceState) {
+history.replaceState(null, '', window.location.pathname + window.location.search + '#newsletter');
+}
+}
+
+function centralTimeStamp() {
+try {
+return new Intl.DateTimeFormat('en-US', {
+timeZone: 'America/Chicago',
+weekday: 'long',
+year: 'numeric',
+month: 'long',
+day: 'numeric',
+hour: 'numeric',
+minute: '2-digit',
+second: '2-digit',
+timeZoneName: 'short'
+}).format(new Date());
+} catch (e) {
+return new Date().toString();
+}
+}
+
+function looksLikeEmail(value) {
+return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+function fillHiddenFields() {
+sourceInput.value = newsletterSource();
+if (subscribedAtInput) subscribedAtInput.value = centralTimeStamp();
+}
+
+function scrollToNewsletterHash() {
+if (!isNewsletterHash() && window.location.hash !== '#newsletter') return;
+var section = document.getElementById('newsletter');
+if (section) section.scrollIntoView({ block: 'start' });
+}
+
+function settleNewsletterLanding() {
+normalizeNewsletterHash();
+fillHiddenFields();
+scrollToNewsletterHash();
+}
+
+function validateNewsletter() {
+var name = nameInput.value.trim();
+var email = emailInput.value.trim();
+if (!name) return 'Please enter your full name.';
+if (!email) return 'Please enter your email address.';
+if (!looksLikeEmail(email)) return 'Please enter a valid email address.';
+return '';
+}
+
+var navEl = document.querySelector('nav');
+var navToggle = document.querySelector('.nav-toggle');
+function setNavOpen(open) {
+if (!navEl || !navToggle) return;
+navEl.classList.toggle('nav-open', open);
+navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+navToggle.textContent = open ? 'Close' : 'Menu';
+}
+if (navToggle) {
+navToggle.addEventListener('click', function () {
+setNavOpen(!navEl.classList.contains('nav-open'));
+});
+}
+document.querySelectorAll('#site-nav-links a.nav-link').forEach(function (link) {
+link.addEventListener('click', function () { setNavOpen(false); });
+});
+
+settleNewsletterLanding();
+window.addEventListener('hashchange', function () {
+capturedSrc = readSrcParam() || capturedSrc;
+settleNewsletterLanding();
+});
+window.addEventListener('load', settleNewsletterLanding);
+setTimeout(settleNewsletterLanding, 250);
+setTimeout(settleNewsletterLanding, 900);
+
+form.addEventListener('submit', function (e) {
+e.preventDefault();
+var err = validateNewsletter();
+errorEl.textContent = err;
+failEl.hidden = true;
+if (err) return;
+
+fillHiddenFields();
+submitBtn.disabled = true;
+submitBtn.textContent = 'Sending...';
+
+var payload = {
+_subject: 'New Kilgore Lions Club Newsletter Subscriber',
+_template: 'table',
+_captcha: 'false',
+_replyto: emailInput.value.trim(),
+'Full Name': nameInput.value.trim(),
+'Email Address': emailInput.value.trim(),
+Source: sourceInput.value,
+'Subscribed At': subscribedAtInput ? subscribedAtInput.value : centralTimeStamp()
+};
+
+fetch('https://formsubmit.co/ajax/info@kilgorelionsclub.com', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+body: JSON.stringify(payload)
+}).then(function (res) {
+return res.json().catch(function () { return {}; }).then(function (data) {
+if (!res.ok || data.success === false || data.success === 'false') {
+throw new Error((data && data.message) || 'Form submit failed');
+}
+return data;
+});
+}).then(function () {
+form.hidden = true;
+successEl.hidden = false;
+}).catch(function () {
+failEl.hidden = false;
+submitBtn.disabled = false;
+submitBtn.textContent = 'Subscribe Free';
+});
+});
 })();
 </script>
 
