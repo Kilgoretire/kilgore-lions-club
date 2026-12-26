@@ -42,19 +42,20 @@ COMMENT:LUNCH booked speaker
 END:VEVENT
 BEGIN:VEVENT
 UID:lunch-20270128@kilgorelionsclub.com
-DTSTAMP:20261226T033200Z
+DTSTAMP:20261226T151500Z
 DTSTART;TZID=America/Chicago:20270128T120000
 DTEND;TZID=America/Chicago:20270128T130000
-SUMMARY:Kilgore Lions Club Lunch: Cheyenne Kirkpatrick (KHS Health Science 
- Students)
+SUMMARY:Kilgore Lions Club Lunch: January Students of the Month & Cheyenne 
+ Kirkpatrick (KHS Health Science Students)
 LOCATION:Kilgore Lions Club\, 307 N. Rusk Street\, Kilgore\, TX 75662
 DESCRIPTION:Kilgore Lions Club Thursday lunch\, 12:00 PM to 1:00 PM Central
  . First-time guests eat free. Regular lunch is $15. Guests are always welc
- ome. Program: Cheyenne Kirkpatrick\, KHS Health Science Students.
+ ome. Program: January Students of the Month & Cheyenne Kirkpatrick\, KHS H
+ ealth Science Students.
 CATEGORIES:LUNCH
 STATUS:CONFIRMED
 TRANSP:OPAQUE
-SEQUENCE:0
+SEQUENCE:1
 COMMENT:LUNCH booked speaker
 END:VEVENT
 BEGIN:VEVENT
