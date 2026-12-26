@@ -129,13 +129,22 @@ text-decoration: none; font-size: 15px; white-space: nowrap;
 box-shadow: 0 1px 0 rgba(0,0,0,0.06);
 }
 .nav-give:hover { background: #FFDE55; }
-@media (max-width: 1100px) { nav ul.nav-links { display: none; } }
+.nav-newsletter {
+display: none; text-decoration: none; font-weight: 700; font-size: 14.5px;
+color: var(--blue-ink); white-space: nowrap; padding: 8px 4px;
+}
+.nav-newsletter:hover { color: var(--blue); }
+@media (max-width: 1100px) {
+nav ul.nav-links { display: none; }
+.nav-newsletter { display: inline-block; }
+}
 @media (max-width: 620px) {
 .nav-cta { display: none; }
 .brand small { display: none; }
 .brand { font-size: 17px; }
 .brand img { width: 40px; height: 40px; }
 .nav-give { padding: 9px 15px; font-size: 14.5px; }
+.nav-newsletter { font-size: 14px; }
 }
 
 /* ---------- HERO ---------- */
@@ -817,6 +826,55 @@ footer .col a:hover { color: var(--blue); }
 .legal { text-align: center; font-size: 12px; color: var(--ink-soft); margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
 body.modal-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- NEWSLETTER ---------- */
+#newsletter { scroll-margin-top: 84px; }
+.newsletter-grid {
+display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 24px; align-items: start;
+}
+.newsletter-card {
+background: var(--paper); border: 1px solid var(--line);
+border-radius: 14px; padding: 28px 26px 26px;
+}
+.newsletter-card h3 { font-size: 24px; margin-bottom: 8px; }
+.newsletter-card > p { color: var(--ink-soft); font-size: 16px; margin-bottom: 18px; }
+.newsletter-form .btn { width: 100%; text-align: center; margin-top: 4px; }
+.newsletter-privacy {
+margin: 14px 0 0; font-size: 14px; font-weight: 600; color: var(--ink-soft);
+}
+.newsletter-status { margin-top: 14px; }
+.newsletter-status[hidden], .newsletter-form[hidden] { display: none; }
+.newsletter-error {
+background: #FDECEC; border: 1px solid #C2410C; border-radius: 10px;
+padding: 14px 16px; color: #9B1C1C; font-size: 16px; font-weight: 600;
+}
+.newsletter-archive-list { list-style: none; display: grid; gap: 12px; }
+.newsletter-issue {
+background: var(--cream); border: 1px solid var(--line);
+border-left: 6px solid var(--gold); border-radius: 12px; padding: 16px 18px;
+}
+.newsletter-issue-kicker {
+font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em;
+text-transform: uppercase; color: var(--gold-deep); margin-bottom: 6px;
+}
+.newsletter-issue h4 { font-size: 20px; margin-bottom: 6px; }
+.newsletter-issue p { color: var(--ink-soft); font-size: 15.5px; }
+.newsletter-issue-note {
+display: inline-block; margin-top: 10px; background: var(--gold); color: var(--blue-ink);
+font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+padding: 5px 10px; border-radius: 100px;
+}
+.newsletter-issue a {
+display: inline-block; margin-top: 10px; color: var(--blue); font-weight: 700;
+font-size: 15px; text-decoration: none;
+}
+.newsletter-issue a:hover { text-decoration: underline; }
+.newsletter-archive-help { margin-top: 16px; font-size: 14.5px; color: var(--ink-soft); }
+@media (max-width: 800px) {
+.newsletter-grid { grid-template-columns: 1fr; }
+.newsletter-card { padding: 22px 18px 20px; }
+#newsletter .section-head h2 { font-size: 30px; }
+}
 </style>
 </head>
 <body>
@@ -844,12 +902,14 @@ body.modal-open { overflow: hidden; }
 <ul class="nav-links">
 <li><a class="nav-link" href="#lunches">Thursday Lunch</a></li>
 <li><a class="nav-link" href="#calendar">Calendar</a></li>
+<li><a class="nav-link" href="#newsletter">Newsletter</a></li>
 <li><a class="nav-link" href="#events">Events</a></li>
 <li><a class="nav-link" href="#service">What We Do</a></li>
 <li><a class="nav-link" href="#give">Give</a></li>
 <li><a class="nav-link" href="#join">Join Us</a></li>
 </ul>
 <div class="nav-actions">
+<a class="nav-newsletter" href="#newsletter">Newsletter</a>
 <a href="https://www.paypal.com/donate/?hosted_button_id=FU5EFC6DERBBW" target="_blank" rel="noopener" class="nav-give">Donate</a>
 <a href="#join" class="nav-cta">Visit a Meeting</a>
 </div>
@@ -1109,6 +1169,61 @@ Your browser does not support the video tag. <a href="./member-story.mp4">Watch 
 <button type="button" class="btn btn-outline js-open-subscribe">Subscribe to Calendar</button>
 </div>
 <p class="club-cal-status" id="club-cal-status" hidden></p>
+</div>
+</div>
+</section>
+
+<section class="section section-alt" id="newsletter">
+<div class="wrap">
+<div class="section-head">
+<div class="eyebrow"><span class="dot"></span>Stay Informed</div>
+<h2>Kilgore Lions Club Newsletter</h2>
+<p>Twice a month updates on Thursday speakers, club service projects, Texas Lions news, and events around Kilgore.</p>
+</div>
+<div class="newsletter-grid">
+<div class="newsletter-card">
+<h3>Subscribe Free</h3>
+<p>Get the Kilgore Lions Club Newsletter in your inbox.</p>
+<form class="newsletter-form" id="newsletter-form" novalidate>
+<div class="field">
+<label for="newsletter-name">Full Name <span aria-hidden="true">*</span></label>
+<input id="newsletter-name" name="name" type="text" autocomplete="name" required>
+</div>
+<div class="field">
+<label for="newsletter-email">Email Address <span aria-hidden="true">*</span></label>
+<input id="newsletter-email" name="email" type="email" autocomplete="email" required>
+</div>
+<input type="hidden" id="newsletter-source" name="source" value="Website">
+<input type="hidden" id="newsletter-subscribed-at" name="subscribed_at" value="">
+<p class="field-error" id="newsletter-form-error" aria-live="polite"></p>
+<button type="submit" class="btn btn-primary" id="newsletter-submit">Subscribe Free</button>
+</form>
+<div class="form-success newsletter-status" id="newsletter-success" hidden>Thank you! You are subscribed to the Kilgore Lions Club Newsletter.</div>
+<div class="newsletter-error newsletter-status" id="newsletter-error" hidden>We could not subscribe you just now. Please try again in a moment, or email info@kilgorelionsclub.com.</div>
+<p class="newsletter-privacy">Twice a month on the 1st and 15th. Unsubscribe anytime.</p>
+</div>
+<div class="newsletter-card newsletter-archive">
+<h3>Latest Issue and Archive</h3>
+<p>Past newsletters will live here as PDF files in the newsletters folder.</p>
+<ul class="newsletter-archive-list" id="newsletter-archive">
+<li class="newsletter-issue">
+<p class="newsletter-issue-kicker">Issue 1</p>
+<h4>Early January 2027</h4>
+<p>The first Kilgore Lions Club Newsletter is coming January 1, 2027.</p>
+<span class="newsletter-issue-note">Coming January 1, 2027</span>
+</li>
+<!--
+Add a published issue by linking a PDF in /newsletters/, for example:
+<li class="newsletter-issue">
+<p class="newsletter-issue-kicker">Issue 1</p>
+<h4>Early January 2027</h4>
+<p>Thursday speakers, club service, and Kilgore events.</p>
+<a href="./newsletters/issue-1.pdf">Read Issue 1 PDF</a>
+</li>
+-->
+</ul>
+<p class="newsletter-archive-help">When a new issue is ready, add the PDF to the newsletters folder and place a link in this list.</p>
+</div>
 </div>
 </div>
 </section>
@@ -1475,6 +1590,7 @@ PO Box 1256<br>Kilgore, Texas 75663
 <h5>Visit</h5>
 <a href="#lunch">Thursday Lunch</a>
 <a href="#calendar">Calendar</a>
+<a href="#newsletter">Newsletter</a>
 <a href="#events">Events</a>
 <a href="#service">What We Do</a>
 <a href="#eyeglass-recycling">Eyeglass Recycling</a>
@@ -1482,6 +1598,7 @@ PO Box 1256<br>Kilgore, Texas 75663
 </div>
 <div class="col">
 <h5>Connect</h5>
+<a href="#newsletter">Newsletter</a>
 <a href="https://www.facebook.com/KilgoreLionsClub" target="_blank" rel="noopener">Facebook</a>
 <a href="https://groupme.com/join_group/116471191/upNUgMLu" target="_blank" rel="noopener">GroupMe</a>
 <a href="mailto:info@kilgorelionsclub.org">Contact Us</a>
@@ -2642,6 +2759,144 @@ document.addEventListener('DOMContentLoaded', bootCalendar);
 } else {
 bootCalendar();
 }
+})();
+</script>
+
+<script>
+/* Newsletter signup: FormSubmit AJAX, source tracking, and Central Time stamp. */
+(function () {
+var form = document.getElementById('newsletter-form');
+var nameInput = document.getElementById('newsletter-name');
+var emailInput = document.getElementById('newsletter-email');
+var sourceInput = document.getElementById('newsletter-source');
+var subscribedAtInput = document.getElementById('newsletter-subscribed-at');
+var errorEl = document.getElementById('newsletter-form-error');
+var submitBtn = document.getElementById('newsletter-submit');
+var successEl = document.getElementById('newsletter-success');
+var failEl = document.getElementById('newsletter-error');
+if (!form || !nameInput || !emailInput || !sourceInput || !submitBtn) return;
+
+function readSrcParam() {
+var search = window.location.search || '';
+var hash = window.location.hash || '';
+var raw = '';
+try {
+raw = new URLSearchParams(search).get('src') || '';
+} catch (e) { raw = ''; }
+if (!raw && hash.indexOf('?') !== -1) {
+try {
+raw = new URLSearchParams(hash.slice(hash.indexOf('?') + 1)).get('src') || '';
+} catch (e2) { raw = ''; }
+}
+return String(raw || '').trim();
+}
+
+function cleanSourceLabel(raw) {
+var cleaned = String(raw || '').replace(/[^a-zA-Z0-9 _-]/g, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+if (!cleaned) return 'Website';
+return cleaned.split(' ').map(function (word) {
+if (!word) return '';
+return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+}).join(' ');
+}
+
+function newsletterSource() {
+return cleanSourceLabel(readSrcParam());
+}
+
+function centralTimeStamp() {
+try {
+return new Intl.DateTimeFormat('en-US', {
+timeZone: 'America/Chicago',
+weekday: 'long',
+year: 'numeric',
+month: 'long',
+day: 'numeric',
+hour: 'numeric',
+minute: '2-digit',
+second: '2-digit',
+timeZoneName: 'short'
+}).format(new Date());
+} catch (e) {
+return new Date().toString();
+}
+}
+
+function looksLikeEmail(value) {
+return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+function fillHiddenFields() {
+sourceInput.value = newsletterSource();
+if (subscribedAtInput) subscribedAtInput.value = centralTimeStamp();
+}
+
+function scrollToNewsletterHash() {
+var hash = window.location.hash || '';
+if (hash === '#newsletter' || hash.indexOf('#newsletter?') === 0) {
+var section = document.getElementById('newsletter');
+if (section) section.scrollIntoView();
+}
+}
+
+function validateNewsletter() {
+var name = nameInput.value.trim();
+var email = emailInput.value.trim();
+if (!name) return 'Please enter your full name.';
+if (!email) return 'Please enter your email address.';
+if (!looksLikeEmail(email)) return 'Please enter a valid email address.';
+return '';
+}
+
+fillHiddenFields();
+scrollToNewsletterHash();
+window.addEventListener('hashchange', function () {
+fillHiddenFields();
+scrollToNewsletterHash();
+});
+
+form.addEventListener('submit', function (e) {
+e.preventDefault();
+var err = validateNewsletter();
+errorEl.textContent = err;
+failEl.hidden = true;
+if (err) return;
+
+fillHiddenFields();
+submitBtn.disabled = true;
+submitBtn.textContent = 'Sending...';
+
+var payload = {
+_subject: 'New Kilgore Lions Club Newsletter Subscriber',
+_template: 'table',
+_captcha: 'false',
+_replyto: emailInput.value.trim(),
+'Full Name': nameInput.value.trim(),
+'Email Address': emailInput.value.trim(),
+Source: sourceInput.value,
+'Subscribed At': subscribedAtInput ? subscribedAtInput.value : centralTimeStamp()
+};
+
+fetch('https://formsubmit.co/ajax/info@kilgorelionsclub.com', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+body: JSON.stringify(payload)
+}).then(function (res) {
+return res.json().catch(function () { return {}; }).then(function (data) {
+if (!res.ok || data.success === false || data.success === 'false') {
+throw new Error((data && data.message) || 'Form submit failed');
+}
+return data;
+});
+}).then(function () {
+form.hidden = true;
+successEl.hidden = false;
+}).catch(function () {
+failEl.hidden = false;
+submitBtn.disabled = false;
+submitBtn.textContent = 'Subscribe Free';
+});
+});
 })();
 </script>
 
