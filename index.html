@@ -381,13 +381,32 @@ font-weight: 700; color: var(--blue-ink);
 }
 .field { display: grid; gap: 5px; margin-bottom: 12px; }
 .field label { font-size: 13.5px; font-weight: 700; color: var(--blue-ink); }
-.field input, .field textarea {
+.field input, .field textarea, .field select {
 width: 100%; border: 1.5px solid var(--line); border-radius: 8px;
 padding: 11px 12px; font: inherit; font-size: 16px; background: #fff; color: var(--ink);
 }
 .field textarea { min-height: 84px; resize: vertical; }
 .field .hint { font-size: 12.5px; color: var(--ink-soft); }
 .field-error { color: #9B1C1C; font-size: 13px; font-weight: 700; min-height: 1.2em; }
+.guest-free {
+background: #FFF3BF; border: 1px solid var(--gold-deep); border-radius: 10px;
+padding: 12px 14px; margin: 0 0 16px; color: var(--blue-ink); font-size: 15.5px; font-weight: 600;
+}
+.guest-free strong { display: block; font-family: 'Fraunces', serif; font-size: 18px; margin-bottom: 4px; }
+.guest-form { margin-top: 4px; }
+.guest-form[hidden], .form-success[hidden], .form-fallback[hidden], .speaker-form[hidden] { display: none; }
+.form-success {
+background: #E7F4EA; border: 1px solid #2F7D4A; border-radius: 10px;
+padding: 14px 16px; color: #1D5A34; font-size: 16px; font-weight: 600;
+}
+.form-fallback { margin-top: 12px; }
+.approval-note {
+margin: 0 0 12px; font-size: 14px; color: var(--ink-soft); font-weight: 600;
+}
+.btn[disabled] { opacity: 0.7; cursor: wait; }
+.hero-guest-note {
+margin-top: 10px; font-size: 14.5px; font-weight: 700; color: var(--blue);
+}
 @media (max-width: 560px) {
 .cal-dow, .cal-cell.empty, .cal-grid > .cal-cell:not([data-date]) { display: none; }
 .cal-grid { grid-template-columns: 1fr; gap: 8px; }
@@ -644,6 +663,7 @@ body.modal-open { overflow: hidden; }
 <a href="#lunch" class="btn btn-primary">Come to Thursday Lunch</a>
 <button type="button" class="btn btn-outline js-open-guest">Visit as a Guest</button>
 </div>
+<p class="hero-guest-note">First-time guests eat free. Regular Thursday lunch is $15.</p>
 <p class="hero-give-note">PayPal or Venmo</p>
 </div>
 <div class="hero-badge">
@@ -660,7 +680,7 @@ body.modal-open { overflow: hidden; }
 <div class="join">
 <div>
 <h2>Ready to join us?</h2>
-<p>Show up to a Thursday lunch. No commitment needed to come try it out. Bring a friend, bring an appetite, and see whether this is your kind of room. Most of our members walked in exactly the same way.</p>
+<p>Show up to a Thursday lunch. No commitment needed to come try it out. First-time guests eat free — the club picks up the tab. Bring a friend, bring an appetite, and see whether this is your kind of room. Most of our members walked in exactly the same way.</p>
 <p style="margin-top:18px"><button type="button" class="btn btn-gold js-open-guest">Visit as a Guest</button></p>
 </div>
 <div class="join-box">
@@ -701,7 +721,7 @@ Your browser does not support the video tag. <a href="./member-story.mp4">Watch 
 <div class="section-head">
 <div class="eyebrow"><span class="dot"></span>Thursdays at Noon</div>
 <h2>Upcoming Lunches</h2>
-<p>307 N. Rusk Street, $15 per person, home cooked every week. You do not have to be a member to eat with us — guests are always welcome, so bring a friend.</p>
+<p>307 N. Rusk Street, home cooked every week. First-time guests eat free; regular Thursday lunch is $15 per person. You do not have to be a member to eat with us — guests are always welcome, so bring a friend.</p>
 <div class="lunch-head-actions">
 <button type="button" class="btn btn-primary js-open-speaker">Request a Date to Speak</button>
 <button type="button" class="btn btn-outline js-open-guest">Visit as a Guest</button>
@@ -1027,17 +1047,41 @@ Your browser does not support the video tag. <a href="./member-story.mp4">Watch 
 <button type="button" class="modal-close" data-close-modal aria-label="Close guest visit details">&times;</button>
 <h2 id="guest-modal-title">Visit as a Guest</h2>
 <p class="modal-lede">First time at Thursday lunch? You are welcome at the table. Here is what to expect.</p>
+<div class="guest-free"><strong>First-time guests eat free.</strong> The Kilgore Lions Club picks up the tab for your first visit. Regular Thursday lunch is $15 per person.</div>
 <div class="guest-facts">
 <div class="guest-fact"><strong>When</strong><span>Thursdays at 12:00 PM Central, wrapped up by 1:00 PM</span></div>
 <div class="guest-fact"><strong>Where</strong><span>Kilgore Lions Club, 307 N. Rusk Street, Kilgore, TX 75662</span></div>
-<div class="guest-fact"><strong>Lunch</strong><span>$15 per person, catered by Charlotte Gossage (assisted by Wayne Gossage)</span></div>
+<div class="guest-fact"><strong>Lunch</strong><span>Catered by Charlotte Gossage (assisted by Wayne Gossage). First visit is free; after that, $15 per person.</span></div>
 <div class="guest-fact"><strong>What to expect</strong><span>Warm welcome, lunch, brief club updates, and a local guest speaker.</span></div>
 </div>
-<div class="modal-actions">
-<a class="btn btn-primary" id="guest-mailto" href="mailto:info@kilgorelionsclub.com,tojones@cutx.org?subject=Thursday%20Lunch%20Guest%20Visit&amp;body=Hello%20Kilgore%20Lions%20Club%2C%0A%0AI%20would%20like%20to%20visit%20Thursday%20lunch%20as%20a%20guest.%0A%0AName%3A%20%0ANumber%20of%20guests%3A%20%0AThursday%20date%20(if%20known)%3A%20%0A%0AThank%20you!">Let Us Know You&rsquo;re Coming</a>
-<button type="button" class="btn btn-outline" id="copy-guest-emails">Copy Email Addresses</button>
+<form class="guest-form" id="guest-form" novalidate>
+<div class="field">
+<label for="guest-name">Name <span aria-hidden="true">*</span></label>
+<input id="guest-name" name="name" type="text" autocomplete="name" required>
 </div>
-<p class="copy-status" id="guest-copy-status" aria-live="polite"></p>
+<div class="field">
+<label for="guest-contact">Email or Phone <span aria-hidden="true">*</span></label>
+<input id="guest-contact" name="contact" type="text" autocomplete="email" required>
+</div>
+<div class="field">
+<label for="guest-thursday">Which Thursday are you planning to visit?</label>
+<select id="guest-thursday" name="thursday"></select>
+</div>
+<div class="field">
+<label for="guest-notes">Notes / bringing a friend?</label>
+<textarea id="guest-notes" name="notes"></textarea>
+<span class="hint">Optional</span>
+</div>
+<p class="field-error" id="guest-form-error" aria-live="polite"></p>
+<div class="modal-actions">
+<button type="submit" class="btn btn-primary" id="guest-submit">Let Us Know You&rsquo;re Coming</button>
+</div>
+</form>
+<div class="form-success" id="guest-success" hidden>You&rsquo;re on the list! Just come to 307 N. Rusk Street by noon — your first lunch is on us.</div>
+<div class="form-fallback" id="guest-fallback" hidden>
+<p>The signup form could not send just now. You can email us instead:</p>
+<p><a class="btn btn-outline" id="guest-mailto-fallback" href="mailto:info@kilgorelionsclub.com,tojones@cutx.org">Email info@kilgorelionsclub.com</a></p>
+</div>
 <p class="modal-foot-link">Want to share a program instead? <button type="button" class="js-open-speaker">Request a Date to Speak</button></p>
 </div>
 </div>
@@ -1084,13 +1128,21 @@ Your browser does not support the video tag. <a href="./member-story.mp4">Watch 
 <textarea id="speaker-notes" name="notes"></textarea>
 <span class="hint">Optional</span>
 </div>
+<p class="approval-note">Date requests are pending approval. Once Toni Jones approves the request, it will be added to the club calendar and website.</p>
 <p class="field-error" id="speaker-form-error" aria-live="polite"></p>
 <div class="modal-actions">
-<button type="submit" class="btn btn-primary">Send Speaker Request</button>
+<button type="submit" class="btn btn-primary" id="speaker-submit">Send Speaker Request</button>
+</div>
+</form>
+<div class="form-success" id="speaker-success" hidden>Thank you! Your date request is pending approval. Once Toni Jones approves it, it will be added to the club calendar and website.</div>
+<div class="form-fallback" id="speaker-fallback" hidden>
+<p>The request form could not send just now. You can email the details or copy them for webmail:</p>
+<div class="modal-actions">
+<a class="btn btn-outline" id="speaker-mailto-fallback" href="mailto:info@kilgorelionsclub.com,tojones@cutx.org">Email the request</a>
 <button type="button" class="btn btn-outline" id="copy-speaker-request">Copy Request Details</button>
 </div>
 <p class="copy-status" id="speaker-copy-status" aria-live="polite"></p>
-</form>
+</div>
 </div>
 </div>
 
@@ -1543,15 +1595,115 @@ return [
 ].join('\n');
 }
 function speakerMailto(d) {
-var subject = 'Speaker Request: ' + d.dateLabel + ' - ' + d.name;
+var subject = 'Speaker Date Request: ' + d.dateLabel + ' - ' + d.name;
 return 'mailto:' + CLUB_EMAILS + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(speakerBody(d));
 }
-
-function openSpeaker() {
-selectedDate = '';
+function looksLikeEmail(value) {
+return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+function submitFormsubmit(payload) {
+return fetch('https://formsubmit.co/ajax/info@kilgorelionsclub.com', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+body: JSON.stringify(payload)
+}).then(function (res) {
+return res.json().catch(function () { return {}; }).then(function (data) {
+if (!res.ok || data.success === false || data.success === 'false') {
+throw new Error((data && data.message) || 'Form submit failed');
+}
+return data;
+});
+});
+}
+function nextGuestThursdays() {
+var booked = bookedMap();
+var today = chicagoTodayYmd();
+var start = parseYmd(today);
+var dates = [];
+var cursor = new Date(Date.UTC(start.y, start.m, start.d));
+var guard = 0;
+while (dates.length < 6 && guard < 120) {
+if (cursor.getUTCDay() === 4) {
+var dateStr = ymd(cursor.getUTCFullYear(), cursor.getUTCMonth(), cursor.getUTCDate());
+var status = thursdayStatus(dateStr, booked);
+if (dateStr >= today && status.kind !== 'holiday' && status.kind !== 'past') {
+dates.push(dateStr);
+}
+}
+cursor.setUTCDate(cursor.getUTCDate() + 1);
+guard += 1;
+}
+return dates;
+}
+function fillGuestThursdays() {
+var select = document.getElementById('guest-thursday');
+if (!select) return;
+select.innerHTML = '';
+nextGuestThursdays().forEach(function (dateStr) {
+var opt = document.createElement('option');
+opt.value = formatLongDate(dateStr);
+opt.textContent = formatLongDate(dateStr);
+select.appendChild(opt);
+});
+var unsure = document.createElement('option');
+unsure.value = 'Not sure yet';
+unsure.textContent = 'Not sure yet';
+select.appendChild(unsure);
+}
+function guestDetails() {
+return {
+name: document.getElementById('guest-name').value.trim(),
+contact: document.getElementById('guest-contact').value.trim(),
+thursday: document.getElementById('guest-thursday').value,
+notes: document.getElementById('guest-notes').value.trim()
+};
+}
+function validateGuest() {
+var d = guestDetails();
+if (!d.name) return 'Please enter your name.';
+if (!d.contact) return 'Please enter an email or phone number.';
+return '';
+}
+function guestMailto(d) {
+var body = [
+'First-time guest signup for Kilgore Lions Club Thursday lunch',
+'',
+'Name: ' + d.name,
+'Email or Phone: ' + d.contact,
+'Thursday: ' + d.thursday,
+'Notes: ' + (d.notes || '(none)')
+].join('\n');
+return 'mailto:' + CLUB_EMAILS + '?subject=' + encodeURIComponent('New First-Time Guest Signup - Kilgore Lions Club') + '&body=' + encodeURIComponent(body);
+}
+function resetGuestModal() {
+var form = document.getElementById('guest-form');
+form.reset();
+form.hidden = false;
+document.getElementById('guest-success').hidden = true;
+document.getElementById('guest-fallback').hidden = true;
+document.getElementById('guest-form-error').textContent = '';
+document.getElementById('guest-submit').disabled = false;
+document.getElementById('guest-submit').textContent = 'Let Us Know You\u2019re Coming';
+fillGuestThursdays();
+}
+function resetSpeakerFormState() {
+speakerForm.reset();
 speakerForm.hidden = true;
 formError.textContent = '';
+document.getElementById('speaker-success').hidden = true;
+document.getElementById('speaker-fallback').hidden = true;
 document.getElementById('speaker-copy-status').textContent = '';
+document.getElementById('speaker-submit').disabled = false;
+document.getElementById('speaker-submit').textContent = 'Send Speaker Request';
+}
+
+function openGuest() {
+resetGuestModal();
+openModal('guest-modal');
+}
+function openSpeaker() {
+selectedDate = '';
+resetSpeakerFormState();
 todayParts = parseYmd(chicagoTodayYmd());
 viewYear = todayParts.y;
 viewMonth = todayParts.m;
@@ -1567,7 +1719,7 @@ openModal('speaker-modal');
 document.querySelectorAll('.js-open-guest').forEach(function (el) {
 el.addEventListener('click', function (e) {
 e.preventDefault();
-openModal('guest-modal');
+openGuest();
 });
 });
 document.querySelectorAll('.js-open-speaker').forEach(function (el) {
@@ -1583,13 +1735,6 @@ document.addEventListener('keydown', function (e) {
 if (e.key === 'Escape') closeModals();
 });
 
-var copyEmails = document.getElementById('copy-guest-emails');
-if (copyEmails) {
-copyEmails.addEventListener('click', function () {
-copyText('info@kilgorelionsclub.com\ntojones@cutx.org', document.getElementById('guest-copy-status'), 'Email addresses copied.');
-});
-}
-
 calPrev.addEventListener('click', function () {
 viewMonth -= 1;
 if (viewMonth < 0) { viewMonth = 11; viewYear -= 1; }
@@ -1601,25 +1746,85 @@ if (viewMonth > 11) { viewMonth = 0; viewYear += 1; }
 renderCalendar();
 });
 
+document.getElementById('guest-form').addEventListener('submit', function (e) {
+e.preventDefault();
+var err = validateGuest();
+document.getElementById('guest-form-error').textContent = err;
+if (err) return;
+var d = guestDetails();
+var submitBtn = document.getElementById('guest-submit');
+submitBtn.disabled = true;
+submitBtn.textContent = 'Sending...';
+document.getElementById('guest-fallback').hidden = true;
+var payload = {
+_subject: 'New First-Time Guest Signup - Kilgore Lions Club',
+_cc: 'tojones@cutx.org',
+_template: 'table',
+_captcha: 'false',
+Name: d.name,
+'Email or Phone': d.contact,
+'Thursday Visit': d.thursday,
+Notes: d.notes || '(none)'
+};
+if (looksLikeEmail(d.contact)) payload._replyto = d.contact;
+submitFormsubmit(payload).then(function () {
+document.getElementById('guest-form').hidden = true;
+document.getElementById('guest-success').hidden = false;
+}).catch(function () {
+document.getElementById('guest-form-error').textContent = 'We could not send the form. Please use the email link below.';
+document.getElementById('guest-mailto-fallback').href = guestMailto(d);
+document.getElementById('guest-fallback').hidden = false;
+submitBtn.disabled = false;
+submitBtn.textContent = 'Let Us Know You\u2019re Coming';
+});
+});
+
 speakerForm.addEventListener('submit', function (e) {
 e.preventDefault();
 var err = validateSpeaker();
 formError.textContent = err;
 if (err) return;
 var d = speakerDetails();
-window.location.href = speakerMailto(d);
+var submitBtn = document.getElementById('speaker-submit');
+submitBtn.disabled = true;
+submitBtn.textContent = 'Sending...';
+document.getElementById('speaker-fallback').hidden = true;
+var payload = {
+_subject: 'Speaker Date Request: ' + d.dateLabel + ' - ' + d.name,
+_cc: 'tojones@cutx.org',
+_template: 'table',
+_captcha: 'false',
+'Selected Date': d.dateLabel,
+Name: d.name,
+'Organization / Title': d.org || '(none)',
+'Topic / Program': d.topic,
+'Email or Phone': d.contact,
+Notes: d.notes || '(none)'
+};
+if (looksLikeEmail(d.contact)) payload._replyto = d.contact;
+submitFormsubmit(payload).then(function () {
+speakerForm.hidden = true;
+document.getElementById('speaker-success').hidden = false;
+}).catch(function () {
+formError.textContent = 'We could not send the request. Please email or copy the details below.';
+document.getElementById('speaker-mailto-fallback').href = speakerMailto(d);
+document.getElementById('speaker-fallback').hidden = false;
+submitBtn.disabled = false;
+submitBtn.textContent = 'Send Speaker Request';
+});
 });
 document.getElementById('copy-speaker-request').addEventListener('click', function () {
 var err = validateSpeaker();
 formError.textContent = err;
 if (err) return;
 var d = speakerDetails();
-var subject = 'Speaker Request: ' + d.dateLabel + ' - ' + d.name;
+var subject = 'Speaker Date Request: ' + d.dateLabel + ' - ' + d.name;
 copyText('To: ' + CLUB_EMAILS + '\nSubject: ' + subject + '\n\n' + speakerBody(d), document.getElementById('speaker-copy-status'), 'Request details copied.');
 });
 
 function boot() {
 addCalendarButtons();
+fillGuestThursdays();
 }
 if (document.readyState === 'loading') {
 document.addEventListener('DOMContentLoaded', boot);
