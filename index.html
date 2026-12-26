@@ -419,10 +419,11 @@ display: block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em;
 text-transform: uppercase; color: var(--gold-deep); margin-bottom: 8px;
 }
 .cal-feed-url {
-width: 100%; border: 1.5px solid var(--line); border-radius: 8px;
+display: block; width: 100%; border: 1.5px solid var(--line); border-radius: 8px;
 padding: 11px 12px; font: inherit; font-size: 14.5px; background: #fff; color: var(--ink);
-margin-bottom: 10px;
+margin-bottom: 10px; overflow-wrap: anywhere; word-break: break-word; user-select: all;
 }
+.cal-feed-box .btn { width: 100%; text-align: center; }
 .cal-feed-steps { display: grid; gap: 10px; margin: 4px 0 0; }
 .cal-feed-steps div {
 background: var(--cream); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
@@ -1185,7 +1186,7 @@ Your browser does not support the video tag. <a href="./member-story.mp4">Watch 
 </div>
 <div class="cal-feed-box">
 <span class="cal-feed-label">Calendar feed link</span>
-<input class="cal-feed-url" id="calendar-feed-url" type="text" readonly value="https://kilgorelionsclub.org/lions-calendar.ics" aria-label="Calendar feed URL">
+<p class="cal-feed-url" id="calendar-feed-url">https://kilgorelionsclub.org/lions-calendar.ics</p>
 <button type="button" class="btn btn-outline" id="copy-calendar-link">Copy Calendar Link</button>
 <p class="copy-status" id="calendar-copy-status" aria-live="polite"></p>
 </div>
@@ -1782,15 +1783,13 @@ openSpeaker();
 document.querySelectorAll('.js-open-subscribe').forEach(function (el) {
 el.addEventListener('click', function (e) {
 e.preventDefault();
+document.getElementById('calendar-copy-status').textContent = '';
 openModal('subscribe-modal');
 });
 });
 document.getElementById('copy-calendar-link').addEventListener('click', function () {
-var url = document.getElementById('calendar-feed-url').value;
+var url = document.getElementById('calendar-feed-url').textContent.trim();
 copyText(url, document.getElementById('calendar-copy-status'), 'Calendar link copied.');
-});
-document.getElementById('calendar-feed-url').addEventListener('focus', function () {
-this.select();
 });
 document.querySelectorAll('[data-close-modal]').forEach(function (el) {
 el.addEventListener('click', function () { closeModals(); });
