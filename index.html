@@ -498,6 +498,40 @@ text-transform: uppercase; color: var(--blue); margin-bottom: 4px;
 @media (max-width: 820px) { .service-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 540px) { .service-grid { grid-template-columns: 1fr; } }
 
+/* ---------- EYEGLASS RECYCLING ---------- */
+.recycle-panel {
+display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 0;
+background: var(--paper); border: 1px solid var(--line);
+border-radius: 14px; overflow: hidden;
+}
+.recycle-photo {
+margin: 0; background: var(--cream);
+display: flex; flex-direction: column; min-height: 100%;
+}
+.recycle-photo img {
+width: 100%; flex: 1 1 auto; min-height: 280px;
+object-fit: cover; object-position: center 52%;
+}
+.recycle-photo figcaption {
+padding: 12px 16px 14px; font-size: 13.5px; color: var(--ink-soft);
+border-top: 1px solid var(--line); background: var(--paper);
+}
+.recycle-copy { padding: 28px 30px 30px; }
+.recycle-block { margin-bottom: 20px; }
+.recycle-block:last-of-type { margin-bottom: 18px; }
+.recycle-block h3 { font-size: 20px; margin-bottom: 6px; }
+.recycle-block p { color: var(--ink-soft); font-size: 16px; }
+.recycle-block strong { color: var(--ink); }
+.recycle-links { font-size: 15px; color: var(--ink-soft); }
+.recycle-links a { color: var(--blue); font-weight: 700; text-decoration: none; }
+.recycle-links a:hover { text-decoration: underline; }
+@media (max-width: 800px) {
+.recycle-panel { grid-template-columns: 1fr; }
+.recycle-photo img { min-height: 0; aspect-ratio: 4 / 3; height: auto; }
+.recycle-copy { padding: 22px 20px 24px; }
+.recycle-block h3 { font-size: 19px; }
+}
+
 /* ---------- CHRISTMAS PROJECT ---------- */
 .christmas-gallery {
 display: grid;
@@ -966,11 +1000,42 @@ Your browser does not support the video tag. <a href="./member-story.mp4">Watch 
 </div>
 </div>
 <div class="service-card">
-<img alt="A gray Lions Clubs International eyeglass recycling drop box beside a brick building in Kilgore" src="./giving-back-eyeglass.jpg" style="object-position:center 55%">
+<img alt="Packed Christmas food boxes filled with canned goods and groceries, ready to go" src="./christmas-food-boxes.jpg" style="object-position:center 58%">
 <div class="body">
 <h4>Giving Back Locally</h4>
 <p>The money we raise goes straight back into Kilgore, to the causes and people our members know by name.</p>
 </div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="eyeglass-recycling">
+<div class="wrap">
+<div class="section-head">
+<div class="eyebrow"><span class="dot"></span>Lions Recycle for Sight</div>
+<h2>Eyeglass Recycling</h2>
+<p>The gray drop box in the photo sits right in front of our building. Neighbors can stop by anytime, day or night, and leave the glasses they no longer wear.</p>
+</div>
+<div class="recycle-panel">
+<figure class="recycle-photo">
+<img alt="A gray Lions Clubs International eyeglass recycling drop box beside the brick front of the Kilgore Lions Club building" src="./giving-back-eyeglass.jpg">
+<figcaption>The drop box is right in front of the Kilgore Lions Club. The brick column in the photo is the front of our building.</figcaption>
+</figure>
+<div class="recycle-copy">
+<div class="recycle-block">
+<h3>Where &amp; When to Drop Off</h3>
+<p>Right in front of the Kilgore Lions Club building at <strong>307 N. Rusk Street, Kilgore, TX 75662</strong>. The bin is open for drop-offs anytime, day or night.</p>
+</div>
+<div class="recycle-block">
+<h3>What You Can Donate</h3>
+<p>Usable prescription eyeglasses, reading glasses, and sunglasses. Please do not leave contact lenses.</p>
+</div>
+<div class="recycle-block">
+<h3>Where Your Glasses Go</h3>
+<p>Collected glasses are sent to the <strong>Texas Lions Eyeglass Recycling Center</strong> in Midland, Texas, where trained volunteers clean, sort, and grade them by prescription strength. Usable pairs are distributed free of charge through vision missions across Texas, the United States, and around the world, helping children read, adults work, and seniors stay independent. Damaged pairs are recycled responsibly to keep waste out of landfills.</p>
+</div>
+<p class="recycle-links">Learn more about <a href="https://www.lionsclubs.org/en/resources-for-members/resource-center/recycle-eyeglasses" target="_blank" rel="noopener">Lions Recycle for Sight</a> and the <a href="https://txlerc.org/" target="_blank" rel="noopener">Texas Lions Eyeglass Recycling Center</a>.</p>
 </div>
 </div>
 </div>
@@ -1175,6 +1240,7 @@ PO Box 1256<br>Kilgore, Texas 75663
 <a href="#lunch">Thursday Lunch</a>
 <a href="#events">Events</a>
 <a href="#service">What We Do</a>
+<a href="#eyeglass-recycling">Eyeglass Recycling</a>
 <a href="#give">Give</a>
 </div>
 <div class="col">
