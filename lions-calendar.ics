@@ -1,0 +1,237 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kilgore Lions Club//Master Schedule//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Kilgore Lions Club Master Schedule
+X-WR-TIMEZONE:America/Chicago
+X-WR-CALDESC:Thursday lunches\, speakers\, and club events for the Kilgore 
+ Lions Club.
+BEGIN:VTIMEZONE
+TZID:America/Chicago
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0600
+TZOFFSETTO:-0500
+TZNAME:CDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0600
+TZNAME:CST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:lunch-20270107@kilgorelionsclub.com
+DTSTAMP:20261226T033200Z
+DTSTART;TZID=America/Chicago:20270107T120000
+DTEND;TZID=America/Chicago:20270107T130000
+SUMMARY:Kilgore Lions Club Lunch: November & December Students of the Month
+LOCATION:Kilgore Lions Club\, 307 N. Rusk Street\, Kilgore\, TX 75662
+DESCRIPTION:Kilgore Lions Club Thursday lunch\, 12:00 PM to 1:00 PM Central
+ . First-time guests eat free. Regular lunch is $15. Guests are always welc
+ ome. Program: November & December Students of the Month.
+CATEGORIES:LUNCH
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+SEQUENCE:0
+COMMENT:LUNCH booked speaker
+END:VEVENT
+BEGIN:VEVENT
+UID:lunch-20270128@kilgorelionsclub.com
+DTSTAMP:20261226T033200Z
+DTSTART;TZID=America/Chicago:20270128T120000
+DTEND;TZID=America/Chicago:20270128T130000
+SUMMARY:Kilgore Lions Club Lunch: Cheyenne Kirkpatrick (KHS Health Science 
+ Students)
+LOCATION:Kilgore Lions Club\, 307 N. Rusk Street\, Kilgore\, TX 75662
+DESCRIPTION:Kilgore Lions Club Thursday lunch\, 12:00 PM to 1:00 PM Central
+ . First-time guests eat free. Regular lunch is $15. Guests are always welc
+ ome. Program: Cheyenne Kirkpatrick\, KHS Health Science Students.
+CATEGORIES:LUNCH
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+SEQUENCE:0
+COMMENT:LUNCH booked speaker
+END:VEVENT
+BEGIN:VEVENT
+UID:lunch-20270211@kilgorelionsclub.com
+DTSTAMP:20261226T033200Z
+DTSTART;TZID=America/Chicago:20270211T120000
+DTEND;TZID=America/Chicago:20270211T130000
+SUMMARY:Kilgore Lions Club Lunch: Dos Rossouw (Samaritan Servants)
+LOCATION:Kilgore Lions Club\, 307 N. Rusk Street\, Kilgore\, TX 75662
+DESCRIPTION:Kilgore Lions Club Thursday lunch\, 12:00 PM to 1:00 PM Central
+ . First-time guests eat free. Regular lunch is $15. Guests are always welc
+ ome. Program: Dos Rossouw\, Samaritan Servants.
+CATEGORIES:LUNCH
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+SEQUENCE:0
+COMMENT:LUNCH booked speaker
+END:VEVENT
+BEGIN:VEVENT
+UID:lunch-20270225@kilgorelionsclub.com
+DTSTAMP:20261226T033200Z
+DTSTART;TZID=America/Chicago:20270225T120000
+DTEND;TZID=America/Chicago:20270225T130000
+SUMMARY:Kilgore Lions Club Lunch: Students of the Month (Reserved)
+LOCATION:Kilgore Lions Club\, 307 N. Rusk Street\, Kilgore\, TX 75662
+DESCRIPTION:Reserved last-Thursday lunch for Students of the Month. Kilgore
+  Lions Club Thursday lunch\, 12:00 PM to 1:00 PM Central. First-time guest
+ s eat free. Regular lunch is $15.
+CATEGORIES:LUNCH
+STATUS:TENTATIVE
+TRANSP:OPAQUE
+SEQUENCE:0
+COMMENT:LUNCH reserved Students of the Month hold
+END:VEVENT
+BEGIN:VEVENT
+UID:lunch-20270325@kilgorelionsclub.com
+DTSTAMP:20261226T033200Z
+DTSTART;TZID=America/Chicago:20270325T120000
+DTEND;TZID=America/Chicago:20270325T130000
+SUMMARY:Kilgore Lions Club Lunch: Students of the Month (Reserved)
+LOCATION:Kilgore Lions Club\, 307 N. Rusk Street\, Kilgore\, TX 75662
+DESCRIPTION:Reserved last-Thursday lunch for Students of the Month. Kilgore
+  Lions Club Thursday lunch\, 12:00 PM to 1:00 PM Central. First-time guest
+ s eat free. Regular lunch is $15.
+CATEGORIES:LUNCH
+STATUS:TENTATIVE
+TRANSP:OPAQUE
+SEQUENCE:0
+COMMENT:LUNCH reserved Students of the Month hold
+END:VEVENT
+BEGIN:VEVENT
+UID:lunch-20270429@kilgorelionsclub.com
+DTSTAMP:20261226T033200Z
+DTSTART;TZID=America/Chicago:20270429T120000
+DTEND;TZID=America/Chicago:20270429T130000
+SUMMARY:Kilgore Lions Club Lunch: Students of the Month (Reserved)
+LOCATION:Kilgore Lions Club\, 307 N. Rusk Street\, Kilgore\, TX 75662
+DESCRIPTION:Reserved last-Thursday lunch for Students of the Month. Kilgore
+  Lions Club Thursday lunch\, 12:00 PM to 1:00 PM Central. First-time guest
+ s eat free. Regular lunch is $15.
+CATEGORIES:LUNCH
+STATUS:TENTATIVE
+TRANSP:OPAQUE
+SEQUENCE:0
+COMMENT:LUNCH reserved Students of the Month hold
+END:VEVENT
+BEGIN:VEVENT
+UID:lunch-20270527@kilgorelionsclub.com
+DTSTAMP:20261226T033200Z
+DTSTART;TZID=America/Chicago:20270527T120000
+DTEND;TZID=America/Chicago:20270527T130000
+SUMMARY:Kilgore Lions Club Lunch: Students of the Month (Reserved)
+LOCATION:Kilgore Lions Club\, 307 N. Rusk Street\, Kilgore\, TX 75662
+DESCRIPTION:Reserved last-Thursday lunch for Students of the Month. Kilgore
+  Lions Club Thursday lunch\, 12:00 PM to 1:00 PM Central. First-time guest
+ s eat free. Regular lunch is $15.
+CATEGORIES:LUNCH
+STATUS:TENTATIVE
+TRANSP:OPAQUE
+SEQUENCE:0
+COMMENT:LUNCH reserved Students of the Month hold
+END:VEVENT
+BEGIN:VEVENT
+UID:lunch-20270624@kilgorelionsclub.com
+DTSTAMP:20261226T033200Z
+DTSTART;TZID=America/Chicago:20270624T120000
+DTEND;TZID=America/Chicago:20270624T130000
+SUMMARY:Kilgore Lions Club Lunch: Students of the Month (Reserved)
+LOCATION:Kilgore Lions Club\, 307 N. Rusk Street\, Kilgore\, TX 75662
+DESCRIPTION:Reserved last-Thursday lunch for Students of the Month. Kilgore
+  Lions Club Thursday lunch\, 12:00 PM to 1:00 PM Central. First-time guest
+ s eat free. Regular lunch is $15.
+CATEGORIES:LUNCH
+STATUS:TENTATIVE
+TRANSP:OPAQUE
+SEQUENCE:0
+COMMENT:LUNCH reserved Students of the Month hold
+END:VEVENT
+BEGIN:VEVENT
+UID:lunch-20270729@kilgorelionsclub.com
+DTSTAMP:20261226T033200Z
+DTSTART;TZID=America/Chicago:20270729T120000
+DTEND;TZID=America/Chicago:20270729T130000
+SUMMARY:Kilgore Lions Club Lunch: Students of the Month (Reserved)
+LOCATION:Kilgore Lions Club\, 307 N. Rusk Street\, Kilgore\, TX 75662
+DESCRIPTION:Reserved last-Thursday lunch for Students of the Month. Kilgore
+  Lions Club Thursday lunch\, 12:00 PM to 1:00 PM Central. First-time guest
+ s eat free. Regular lunch is $15.
+CATEGORIES:LUNCH
+STATUS:TENTATIVE
+TRANSP:OPAQUE
+SEQUENCE:0
+COMMENT:LUNCH reserved Students of the Month hold
+END:VEVENT
+BEGIN:VEVENT
+UID:lunch-20270826@kilgorelionsclub.com
+DTSTAMP:20261226T033200Z
+DTSTART;TZID=America/Chicago:20270826T120000
+DTEND;TZID=America/Chicago:20270826T130000
+SUMMARY:Kilgore Lions Club Lunch: Students of the Month (Reserved)
+LOCATION:Kilgore Lions Club\, 307 N. Rusk Street\, Kilgore\, TX 75662
+DESCRIPTION:Reserved last-Thursday lunch for Students of the Month. Kilgore
+  Lions Club Thursday lunch\, 12:00 PM to 1:00 PM Central. First-time guest
+ s eat free. Regular lunch is $15.
+CATEGORIES:LUNCH
+STATUS:TENTATIVE
+TRANSP:OPAQUE
+SEQUENCE:0
+COMMENT:LUNCH reserved Students of the Month hold
+END:VEVENT
+BEGIN:VEVENT
+UID:lunch-20270930@kilgorelionsclub.com
+DTSTAMP:20261226T033200Z
+DTSTART;TZID=America/Chicago:20270930T120000
+DTEND;TZID=America/Chicago:20270930T130000
+SUMMARY:Kilgore Lions Club Lunch: Students of the Month (Reserved)
+LOCATION:Kilgore Lions Club\, 307 N. Rusk Street\, Kilgore\, TX 75662
+DESCRIPTION:Reserved last-Thursday lunch for Students of the Month. Kilgore
+  Lions Club Thursday lunch\, 12:00 PM to 1:00 PM Central. First-time guest
+ s eat free. Regular lunch is $15.
+CATEGORIES:LUNCH
+STATUS:TENTATIVE
+TRANSP:OPAQUE
+SEQUENCE:0
+COMMENT:LUNCH reserved Students of the Month hold
+END:VEVENT
+BEGIN:VEVENT
+UID:lunch-20271028@kilgorelionsclub.com
+DTSTAMP:20261226T033200Z
+DTSTART;TZID=America/Chicago:20271028T120000
+DTEND;TZID=America/Chicago:20271028T130000
+SUMMARY:Kilgore Lions Club Lunch: Students of the Month (Reserved)
+LOCATION:Kilgore Lions Club\, 307 N. Rusk Street\, Kilgore\, TX 75662
+DESCRIPTION:Reserved last-Thursday lunch for Students of the Month. Kilgore
+  Lions Club Thursday lunch\, 12:00 PM to 1:00 PM Central. First-time guest
+ s eat free. Regular lunch is $15.
+CATEGORIES:LUNCH
+STATUS:TENTATIVE
+TRANSP:OPAQUE
+SEQUENCE:0
+COMMENT:LUNCH reserved Students of the Month hold
+END:VEVENT
+BEGIN:VEVENT
+UID:event-chili-20270122@kilgorelionsclub.com
+DTSTAMP:20261226T033200Z
+DTSTART;TZID=America/Chicago:20270122T110000
+DTEND;TZID=America/Chicago:20270122T140000
+SUMMARY:Kilgore Lions Club Chili Luncheon
+LOCATION:First Baptist Church\, Kilgore\, TX
+DESCRIPTION:Annual Chili Luncheon. Friday\, January 22\, 2027\, 11:00 AM to
+  2:00 PM Central at First Baptist Church in Kilgore. $10 per person. Buy a
+  ticket from any Lion\, or pay at the door. Tell us your name at the door 
+ so we can find your tickets.
+CATEGORIES:EVENT
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+SEQUENCE:0
+COMMENT:EVENT annual club fundraiser
+END:VEVENT
+END:VCALENDAR
