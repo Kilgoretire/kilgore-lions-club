@@ -879,10 +879,12 @@ font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: upp
 padding: 5px 10px; border-radius: 100px;
 }
 .newsletter-issue a {
-display: inline-block; margin-top: 10px; color: var(--blue); font-weight: 700;
-font-size: 15px; text-decoration: none;
+display: inline-block; margin-top: 12px; padding: 10px 16px;
+background: var(--blue); color: #fff; font-weight: 700;
+font-size: 15px; text-decoration: none; border-radius: 6px;
 }
-.newsletter-issue a:hover { text-decoration: underline; }
+.newsletter-issue a:hover { background: var(--blue-deep); color: #fff; text-decoration: none; }
+.newsletter-issue a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 @media (max-width: 800px) {
 .newsletter-grid { grid-template-columns: 1fr; }
 .newsletter-card { padding: 22px 18px 20px; }
@@ -1088,13 +1090,13 @@ Your browser does not support the video tag. <a href="./member-story.mp4">Watch 
 </div>
 <div class="newsletter-card newsletter-archive">
 <h3>Latest Issue and Archive</h3>
-<p>Past issues will appear here as soon as they are published.</p>
+<p>Read our latest issue below or browse past editions.</p>
 <ul class="newsletter-archive-list" id="newsletter-archive">
 <li class="newsletter-issue">
 <p class="newsletter-issue-kicker">Issue 1</p>
 <h4>Early January 2027</h4>
-<p>The first Kilgore Lions Club Newsletter is coming January 1, 2027.</p>
-<span class="newsletter-issue-note">Coming January 1, 2027</span>
+<p>Upcoming January speakers, our 2026 Christmas Project recap with 80 children helped, and Kilgore community events.</p>
+<a href="./newsletters/issue-1.pdf" target="_blank" rel="noopener">Read Issue 1 PDF</a>
 </li>
 <!--
 Add a published issue by linking a PDF in /newsletters/, for example:
