@@ -246,6 +246,9 @@ font-weight: 600; color: var(--ink-soft); margin-top: 3px;
 .lunch-note a { color: var(--blue); font-weight: 600; text-decoration: none; }
 .lunch-note a:hover { text-decoration: underline; }
 .lunch-head-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+@media (max-width: 640px) {
+.lunch-head-actions .btn { width: 100%; text-align: center; }
+}
 .lunch-cal {
 display: inline-flex; align-items: center; gap: 6px;
 margin-top: 12px; padding: 8px 12px; border-radius: 6px;
@@ -407,6 +410,30 @@ margin: 0 0 12px; font-size: 14px; color: var(--ink-soft); font-weight: 600;
 .hero-guest-note {
 margin-top: 10px; font-size: 14.5px; font-weight: 700; color: var(--blue);
 }
+.cal-feed-box {
+background: var(--cream); border: 1px solid var(--line); border-radius: 10px;
+padding: 14px; margin: 0 0 16px;
+}
+.cal-feed-label {
+display: block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em;
+text-transform: uppercase; color: var(--gold-deep); margin-bottom: 8px;
+}
+.cal-feed-url {
+width: 100%; border: 1.5px solid var(--line); border-radius: 8px;
+padding: 11px 12px; font: inherit; font-size: 14.5px; background: #fff; color: var(--ink);
+margin-bottom: 10px;
+}
+.cal-feed-steps { display: grid; gap: 10px; margin: 4px 0 0; }
+.cal-feed-steps div {
+background: var(--cream); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
+}
+.cal-feed-steps strong {
+display: block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em;
+text-transform: uppercase; color: var(--gold-deep); margin-bottom: 3px;
+}
+.cal-feed-steps span { font-size: 15.5px; color: var(--ink); }
+.cal-subscribe-actions { display: grid; gap: 10px; margin: 0 0 16px; }
+.cal-subscribe-actions .btn { width: 100%; text-align: center; }
 @media (max-width: 560px) {
 .cal-dow, .cal-cell.empty, .cal-grid > .cal-cell:not([data-date]) { display: none; }
 .cal-grid { grid-template-columns: 1fr; gap: 8px; }
@@ -725,6 +752,7 @@ Your browser does not support the video tag. <a href="./member-story.mp4">Watch 
 <div class="lunch-head-actions">
 <button type="button" class="btn btn-primary js-open-speaker">Request a Date to Speak</button>
 <button type="button" class="btn btn-outline js-open-guest">Visit as a Guest</button>
+<button type="button" class="btn btn-outline js-open-subscribe">Subscribe to Calendar</button>
 </div>
 </div>
 <div class="lunch-list">
@@ -1142,6 +1170,29 @@ Your browser does not support the video tag. <a href="./member-story.mp4">Watch 
 <button type="button" class="btn btn-outline" id="copy-speaker-request">Copy Request Details</button>
 </div>
 <p class="copy-status" id="speaker-copy-status" aria-live="polite"></p>
+</div>
+</div>
+</div>
+
+<div class="modal-root" id="subscribe-modal" hidden>
+<div class="modal-backdrop" data-close-modal></div>
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="subscribe-modal-title" tabindex="-1">
+<button type="button" class="modal-close" data-close-modal aria-label="Close calendar subscribe details">&times;</button>
+<h2 id="subscribe-modal-title">Subscribe to Calendar</h2>
+<p class="modal-lede">Add the club master schedule to your phone or computer. Thursday lunches, speakers, and club events stay up to date when the calendar changes.</p>
+<div class="cal-subscribe-actions">
+<a class="btn btn-primary" href="webcal://kilgorelionsclub.org/lions-calendar.ics">Subscribe on iPhone / Mac / Outlook</a>
+</div>
+<div class="cal-feed-box">
+<span class="cal-feed-label">Calendar feed link</span>
+<input class="cal-feed-url" id="calendar-feed-url" type="text" readonly value="https://kilgorelionsclub.org/lions-calendar.ics" aria-label="Calendar feed URL">
+<button type="button" class="btn btn-outline" id="copy-calendar-link">Copy Calendar Link</button>
+<p class="copy-status" id="calendar-copy-status" aria-live="polite"></p>
+</div>
+<div class="cal-feed-steps">
+<div><strong>Outlook</strong><span>Add Calendar &gt; Subscribe from web &gt; paste link</span></div>
+<div><strong>Apple Calendar</strong><span>File &gt; New Calendar Subscription, or tap Subscribe above, then paste the link if asked.</span></div>
+<div><strong>Google Calendar</strong><span>Other calendars &gt; From URL &gt; paste link</span></div>
 </div>
 </div>
 </div>
@@ -1727,6 +1778,19 @@ el.addEventListener('click', function (e) {
 e.preventDefault();
 openSpeaker();
 });
+});
+document.querySelectorAll('.js-open-subscribe').forEach(function (el) {
+el.addEventListener('click', function (e) {
+e.preventDefault();
+openModal('subscribe-modal');
+});
+});
+document.getElementById('copy-calendar-link').addEventListener('click', function () {
+var url = document.getElementById('calendar-feed-url').value;
+copyText(url, document.getElementById('calendar-copy-status'), 'Calendar link copied.');
+});
+document.getElementById('calendar-feed-url').addEventListener('focus', function () {
+this.select();
 });
 document.querySelectorAll('[data-close-modal]').forEach(function (el) {
 el.addEventListener('click', function () { closeModals(); });
