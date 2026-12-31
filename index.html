@@ -915,25 +915,22 @@ border-left: 6px solid var(--gold); border-radius: 12px;
 .chili-facts p { margin: 0; color: var(--ink); font-size: 15.5px; font-weight: 600; }
 .chili-facts strong { color: var(--blue-ink); }
 .chili-form .btn { width: 100%; text-align: center; margin-top: 4px; }
-.chili-pay { border: 0; margin: 0 0 12px; padding: 0; }
-.chili-pay legend {
-font-size: 13.5px; font-weight: 700; color: var(--blue-ink); margin-bottom: 8px;
+.chili-ways {
+margin: 0 0 18px; padding: 14px 16px 12px;
+background: var(--cream); border: 1px solid var(--line);
+border-left: 6px solid var(--gold); border-radius: 12px;
 }
-.chili-pay label {
-display: flex; gap: 10px; align-items: flex-start;
-padding: 10px 12px; margin-bottom: 8px;
-border: 1.5px solid var(--line); border-radius: 8px; background: #fff;
-font-size: 15.5px; font-weight: 600; color: var(--ink); cursor: pointer;
-}
-.chili-pay label:hover, .chili-pay label:focus-within { border-color: var(--blue); }
-.chili-pay input { margin-top: 4px; accent-color: var(--blue); }
+.chili-ways h3 { font-size: 20px; margin-bottom: 8px; }
+.chili-ways ul { margin: 0; padding: 0 0 0 18px; }
+.chili-ways li { color: var(--ink); font-size: 15.5px; margin: 0 0 8px; }
+.chili-ways li:last-child { margin-bottom: 0; }
 .chili-total {
 margin: 0 0 14px; padding: 12px 14px;
 background: #FFF3BF; border: 1px solid var(--gold-deep); border-radius: 10px;
 color: var(--blue-ink); font-size: 16px; font-weight: 700;
 }
 .chili-status { margin-top: 14px; }
-.chili-status[hidden], .chili-form[hidden], #chili-lion-field[hidden] { display: none; }
+.chili-status[hidden], .chili-form[hidden] { display: none; }
 .chili-success-actions { margin-top: 14px; }
 .chili-success-actions .btn { width: 100%; text-align: center; }
 .chili-pay-note { margin: 10px 0 0; font-size: 14.5px; font-weight: 600; color: var(--ink-soft); }
@@ -1176,20 +1173,28 @@ Add a published issue by linking a PDF in /newsletters/, for example:
 <div class="section-head">
 <div class="eyebrow"><span class="dot"></span>Friday, January 22, 2027</div>
 <h2>Annual Chili Luncheon Tickets</h2>
-<p>Join us for the Kilgore Lions Club Annual Chili Luncheon. Tickets are $10.00 each for lunch and trimmings. Pay online, pay at the door, or tell us if a Lion already sold you a ticket.</p>
+<p>Join us for the Kilgore Lions Club Annual Chili Luncheon. Tickets are $10.00 each for lunch and trimmings.</p>
 </div>
 <div class="chili-grid">
 <figure class="chili-flyer">
 <img alt="Kilgore Lions Club Annual Chili Luncheon flyer for Friday, January 22, 2027, 11:00 AM to 2:00 PM at First Baptist Church" src="./chili-luncheon-2027.jpg" width="1102" height="1427">
 </figure>
 <div class="chili-card">
-<h3>Save your name on the list</h3>
-<p>Fill out this form so we know you are coming. Then pay online, pay at the door with card or cash, or record a ticket you already bought from a Lion.</p>
+<div class="chili-ways">
+<h3>Three ways to get your ticket</h3>
+<ul>
+<li>Pay at the door with card or cash.</li>
+<li>Buy a ticket from any Kilgore Lion.</li>
+<li>Pay online now and we will put your name on the ticket list. Just give your name at the door and we will hand you your ticket.</li>
+</ul>
+</div>
 <div class="chili-facts">
 <p><strong>When:</strong> Friday, January 22, 2027, 11:00 AM to 2:00 PM Central</p>
 <p><strong>Where:</strong> First Baptist Church, Kilgore, Texas</p>
 <p><strong>Price:</strong> $10.00 per ticket for lunch and trimmings</p>
 </div>
+<h3>Pay online and get on the ticket list</h3>
+<p>Use this form if you want to pay online now. We will put your name on the ticket list.</p>
 <form class="chili-form" id="chili-form" novalidate>
 <div class="field">
 <label for="chili-name">Full name <span aria-hidden="true">*</span></label>
@@ -1209,24 +1214,14 @@ Add a published issue by linking a PDF in /newsletters/, for example:
 <input id="chili-tickets" name="tickets" type="number" min="1" max="20" step="1" value="1" required>
 </div>
 <p class="chili-total" id="chili-total" aria-live="polite">Total: $10.00</p>
-<fieldset class="chili-pay">
-<legend>How are you paying <span aria-hidden="true">*</span></legend>
-<label><input type="radio" name="chili-pay" value="paypal" required> Pay online now with PayPal</label>
-<label><input type="radio" name="chili-pay" value="door"> Pay at the door with card or cash</label>
-<label><input type="radio" name="chili-pay" value="lion"> I already bought a ticket from a Lion</label>
-</fieldset>
-<div class="field" id="chili-lion-field" hidden>
-<label for="chili-lion">Lion who sold the ticket</label>
-<input id="chili-lion" name="lion" type="text" autocomplete="off">
-<p class="hint">Optional</p>
-</div>
 <input type="hidden" id="chili-event" name="Event" value="Chili Luncheon 2027">
+<input type="hidden" id="chili-how-paying" name="How Paying" value="PayPal Online">
 <p class="field-error" id="chili-form-error" aria-live="polite"></p>
-<button type="submit" class="btn btn-primary" id="chili-submit">Send Ticket Signup</button>
+<button type="submit" class="btn btn-primary" id="chili-submit">Continue to PayPal</button>
 </form>
 <div class="form-success chili-status" id="chili-success" hidden>
 <p id="chili-success-text"></p>
-<div class="chili-success-actions" id="chili-paypal-actions" hidden>
+<div class="chili-success-actions" id="chili-paypal-actions">
 <a class="btn btn-gold" id="chili-paypal-btn" href="https://www.paypal.com/ncp/payment/E8PX7DEBL98PS" target="_blank" rel="noopener">Pay with PayPal</a>
 <p class="chili-pay-note" id="chili-paypal-note"></p>
 <p class="chili-pay-note"><a id="chili-paypal-fallback" href="https://www.paypal.com/ncp/payment/E8PX7DEBL98PS" target="_blank" rel="noopener">Open the chili ticket payment page</a></p>
@@ -2958,8 +2953,6 @@ var nameInput = document.getElementById('chili-name');
 var emailInput = document.getElementById('chili-email');
 var phoneInput = document.getElementById('chili-phone');
 var ticketsInput = document.getElementById('chili-tickets');
-var lionField = document.getElementById('chili-lion-field');
-var lionInput = document.getElementById('chili-lion');
 var totalEl = document.getElementById('chili-total');
 var errorEl = document.getElementById('chili-form-error');
 var submitBtn = document.getElementById('chili-submit');
@@ -2982,16 +2975,6 @@ return n;
 
 function money(amount) {
 return '$' + amount.toFixed(2);
-}
-
-function selectedPay() {
-var picked = form.querySelector('input[name="chili-pay"]:checked');
-return picked ? picked.value : '';
-}
-
-function updateLionField() {
-if (!lionField) return;
-lionField.hidden = selectedPay() !== 'lion';
 }
 
 function updateTotal() {
@@ -3026,43 +3009,24 @@ if (!name) return 'Please enter your full name.';
 if (!email) return 'Please enter your email address.';
 if (!looksLikeEmail(email)) return 'Please enter a valid email address.';
 if (n < 1 || n > 20) return 'Please enter a ticket count from 1 to 20.';
-if (!selectedPay()) return 'Please choose how you are paying.';
 return '';
 }
 
-function payLabel(value) {
-if (value === 'paypal') return 'Pay online now with PayPal';
-if (value === 'door') return 'Pay at the door with card or cash';
-if (value === 'lion') return 'I already bought a ticket from a Lion';
-return value;
-}
-
-function showSuccess(name, qty, pay) {
+function showSuccess(name, qty) {
 var total = money(qty * 10);
 form.hidden = true;
 successEl.hidden = false;
-paypalActions.hidden = true;
-if (pay === 'paypal') {
 successText.textContent = 'Thank you, ' + name + '. Your name is on the list for ' + qty + (qty === 1 ? ' ticket.' : ' tickets.');
 paypalBtn.href = paypalCheckoutUrl(qty);
 paypalBtn.textContent = 'Pay ' + total + ' with PayPal';
 paypalNote.textContent = 'PayPal will open in a new tab for ' + total + '. The payment note is Chili Luncheon Tickets. If that checkout does not load, open the chili ticket payment page and select ' + qty + (qty === 1 ? ' ticket' : ' tickets') + ' at $10.00 each.';
 if (paypalFallback) paypalFallback.href = PAYPAL_LINK;
-paypalActions.hidden = false;
-} else if (pay === 'lion') {
-successText.textContent = 'Thank you, ' + name + '. Your Lion ticket is recorded. We will look for your name at the door.';
-} else {
-successText.textContent = 'Thank you, ' + name + '. Your name is on the list. You can pay at the door with card or cash.';
-}
+if (paypalActions) paypalActions.hidden = false;
 }
 
 ticketsInput.addEventListener('input', updateTotal);
 ticketsInput.addEventListener('change', updateTotal);
-form.querySelectorAll('input[name="chili-pay"]').forEach(function (input) {
-input.addEventListener('change', updateLionField);
-});
 updateTotal();
-updateLionField();
 
 form.addEventListener('submit', function (e) {
 e.preventDefault();
@@ -3072,7 +3036,6 @@ failEl.hidden = true;
 if (err) return;
 
 var qty = ticketCount();
-var pay = selectedPay();
 var name = nameInput.value.trim();
 submitBtn.disabled = true;
 submitBtn.textContent = 'Sending...';
@@ -3088,8 +3051,7 @@ Email: emailInput.value.trim(),
 Phone: phoneInput && phoneInput.value.trim() ? phoneInput.value.trim() : '(none)',
 'Tickets': String(qty),
 Total: money(qty * 10),
-'How Paying': payLabel(pay),
-'Lion Who Sold the Ticket': pay === 'lion' && lionInput && lionInput.value.trim() ? lionInput.value.trim() : '(none)'
+'How Paying': 'PayPal Online'
 };
 
 fetch('https://formsubmit.co/ajax/info@kilgorelionsclub.com', {
@@ -3104,11 +3066,11 @@ throw new Error((data && data.message) || 'Form submit failed');
 return data;
 });
 }).then(function () {
-showSuccess(name, qty, pay);
+showSuccess(name, qty);
 }).catch(function () {
 failEl.hidden = false;
 submitBtn.disabled = false;
-submitBtn.textContent = 'Send Ticket Signup';
+submitBtn.textContent = 'Continue to PayPal';
 });
 });
 })();
