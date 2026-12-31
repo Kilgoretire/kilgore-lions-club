@@ -890,18 +890,74 @@ font-size: 15px; text-decoration: none; border-radius: 6px;
 .newsletter-card { padding: 22px 18px 20px; }
 #newsletter .section-head h2 { font-size: 30px; }
 }
+
+/* ---------- CHILI LUNCHEON ---------- */
+#chili { scroll-margin-top: 84px; }
+.chili-grid {
+display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 24px; align-items: start;
+}
+.chili-flyer {
+margin: 0; background: var(--paper); border: 1px solid var(--line);
+border-radius: 14px; overflow: hidden;
+}
+.chili-flyer img { width: 100%; height: auto; display: block; }
+.chili-card {
+background: var(--paper); border: 1px solid var(--line);
+border-radius: 14px; padding: 28px 26px 26px;
+}
+.chili-card h3 { font-size: 24px; margin-bottom: 8px; }
+.chili-card > p { color: var(--ink-soft); font-size: 16px; margin-bottom: 16px; }
+.chili-facts {
+display: grid; gap: 8px; margin: 0 0 18px; padding: 14px 16px;
+background: var(--cream); border: 1px solid var(--line);
+border-left: 6px solid var(--gold); border-radius: 12px;
+}
+.chili-facts p { margin: 0; color: var(--ink); font-size: 15.5px; font-weight: 600; }
+.chili-facts strong { color: var(--blue-ink); }
+.chili-form .btn { width: 100%; text-align: center; margin-top: 4px; }
+.chili-pay { border: 0; margin: 0 0 12px; padding: 0; }
+.chili-pay legend {
+font-size: 13.5px; font-weight: 700; color: var(--blue-ink); margin-bottom: 8px;
+}
+.chili-pay label {
+display: flex; gap: 10px; align-items: flex-start;
+padding: 10px 12px; margin-bottom: 8px;
+border: 1.5px solid var(--line); border-radius: 8px; background: #fff;
+font-size: 15.5px; font-weight: 600; color: var(--ink); cursor: pointer;
+}
+.chili-pay label:hover, .chili-pay label:focus-within { border-color: var(--blue); }
+.chili-pay input { margin-top: 4px; accent-color: var(--blue); }
+.chili-total {
+margin: 0 0 14px; padding: 12px 14px;
+background: #FFF3BF; border: 1px solid var(--gold-deep); border-radius: 10px;
+color: var(--blue-ink); font-size: 16px; font-weight: 700;
+}
+.chili-status { margin-top: 14px; }
+.chili-status[hidden], .chili-form[hidden], #chili-lion-field[hidden] { display: none; }
+.chili-success-actions { margin-top: 14px; }
+.chili-success-actions .btn { width: 100%; text-align: center; }
+.chili-pay-note { margin: 10px 0 0; font-size: 14.5px; font-weight: 600; color: var(--ink-soft); }
+.chili-error {
+background: #FDECEC; border: 1px solid #C2410C; border-radius: 10px;
+padding: 14px 16px; color: #9B1C1C; font-size: 16px; font-weight: 600;
+}
+@media (max-width: 800px) {
+.chili-grid { grid-template-columns: 1fr; }
+.chili-card { padding: 22px 18px 20px; }
+#chili .section-head h2 { font-size: 30px; }
+}
 </style>
 </head>
 <body>
 
 <a class="skip" href="#main">Skip to content</a>
 
-<a class="announce" id="luncheon-bar" href="https://www.paypal.com/ncp/payment/E8PX7DEBL98PS" target="_blank" rel="noopener" data-hide-after="2027-01-23">
+<a class="announce" id="luncheon-bar" href="#chili" data-hide-after="2027-01-23">
 <div class="announce-inner">
 <span class="pill">Save the Date</span>
 <span class="msg">Chili Luncheon, Friday, January 22</span>
-<span class="sub long">11 AM to 2 PM at First Baptist Church · $10 per person</span>
-<span class="go">Buy tickets →</span>
+<span class="sub long">11:00 AM to 2:00 PM Central at First Baptist Church. $10 per person</span>
+<span class="go">Get tickets</span>
 </div>
 </a>
 <script>
@@ -939,6 +995,7 @@ font-size: 15px; text-decoration: none; border-radius: 6px;
 <p class="lede">For <span data-club-years>95</span> years the Kilgore Lions Club has brought neighbors together over lunch, raised money that stays right here in town, and put in the work our community needs. New faces are always welcome at the table.</p>
 <div class="hero-actions">
 <a href="https://www.paypal.com/donate/?hosted_button_id=FU5EFC6DERBBW" target="_blank" rel="noopener" class="btn btn-gold btn-give">Donate to the Club</a>
+<a href="#chili" class="btn btn-gold">Get Chili Luncheon Tickets</a>
 <button type="button" class="btn btn-primary js-open-guest">Visit as a Guest</button>
 <a href="#newsletter" class="btn btn-outline">Get the Newsletter</a>
 </div>
@@ -985,6 +1042,7 @@ Your browser does not support the video tag. <a href="./member-story.mp4">Watch 
 <h2>Upcoming Lunches</h2>
 <p>We meet every Thursday at noon at 307 N. Rusk Street. Charlotte and Wayne Gossage cook up a home cooked meal every week. First time guests eat free. Regular Thursday lunch is $15 per person. You do not have to be a member to eat with us. Guests are always welcome, so bring a friend.</p>
 <div class="lunch-head-actions">
+<a href="#chili" class="btn btn-gold">Get Chili Luncheon Tickets</a>
 <button type="button" class="btn btn-primary js-open-speaker">Request a Date to Speak</button>
 <button type="button" class="btn btn-outline js-open-guest">Visit as a Guest</button>
 <button type="button" class="btn btn-outline js-open-subscribe">Subscribe to Calendar</button>
@@ -1113,6 +1171,73 @@ Add a published issue by linking a PDF in /newsletters/, for example:
 </div>
 </section>
 
+<section class="section" id="chili">
+<div class="wrap">
+<div class="section-head">
+<div class="eyebrow"><span class="dot"></span>Friday, January 22, 2027</div>
+<h2>Annual Chili Luncheon Tickets</h2>
+<p>Join us for the Kilgore Lions Club Annual Chili Luncheon. Tickets are $10.00 each for lunch and trimmings. Pay online, pay at the door, or tell us if a Lion already sold you a ticket.</p>
+</div>
+<div class="chili-grid">
+<figure class="chili-flyer">
+<img alt="Kilgore Lions Club Annual Chili Luncheon flyer for Friday, January 22, 2027, 11:00 AM to 2:00 PM at First Baptist Church" src="./chili-luncheon-2027.jpg" width="1102" height="1427">
+</figure>
+<div class="chili-card">
+<h3>Save your name on the list</h3>
+<p>Fill out this form so we know you are coming. Then pay online, pay at the door with card or cash, or record a ticket you already bought from a Lion.</p>
+<div class="chili-facts">
+<p><strong>When:</strong> Friday, January 22, 2027, 11:00 AM to 2:00 PM Central</p>
+<p><strong>Where:</strong> First Baptist Church, Kilgore, Texas</p>
+<p><strong>Price:</strong> $10.00 per ticket for lunch and trimmings</p>
+</div>
+<form class="chili-form" id="chili-form" novalidate>
+<div class="field">
+<label for="chili-name">Full name <span aria-hidden="true">*</span></label>
+<input id="chili-name" name="name" type="text" autocomplete="name" required>
+</div>
+<div class="field">
+<label for="chili-email">Email <span aria-hidden="true">*</span></label>
+<input id="chili-email" name="email" type="email" autocomplete="email" required>
+</div>
+<div class="field">
+<label for="chili-phone">Phone</label>
+<input id="chili-phone" name="phone" type="tel" autocomplete="tel">
+<p class="hint">Optional</p>
+</div>
+<div class="field">
+<label for="chili-tickets">Number of tickets <span aria-hidden="true">*</span></label>
+<input id="chili-tickets" name="tickets" type="number" min="1" max="20" step="1" value="1" required>
+</div>
+<p class="chili-total" id="chili-total" aria-live="polite">Total: $10.00</p>
+<fieldset class="chili-pay">
+<legend>How are you paying <span aria-hidden="true">*</span></legend>
+<label><input type="radio" name="chili-pay" value="paypal" required> Pay online now with PayPal</label>
+<label><input type="radio" name="chili-pay" value="door"> Pay at the door with card or cash</label>
+<label><input type="radio" name="chili-pay" value="lion"> I already bought a ticket from a Lion</label>
+</fieldset>
+<div class="field" id="chili-lion-field" hidden>
+<label for="chili-lion">Lion who sold the ticket</label>
+<input id="chili-lion" name="lion" type="text" autocomplete="off">
+<p class="hint">Optional</p>
+</div>
+<input type="hidden" id="chili-event" name="Event" value="Chili Luncheon 2027">
+<p class="field-error" id="chili-form-error" aria-live="polite"></p>
+<button type="submit" class="btn btn-primary" id="chili-submit">Send Ticket Signup</button>
+</form>
+<div class="form-success chili-status" id="chili-success" hidden>
+<p id="chili-success-text"></p>
+<div class="chili-success-actions" id="chili-paypal-actions" hidden>
+<a class="btn btn-gold" id="chili-paypal-btn" href="https://www.paypal.com/ncp/payment/E8PX7DEBL98PS" target="_blank" rel="noopener">Pay with PayPal</a>
+<p class="chili-pay-note" id="chili-paypal-note"></p>
+<p class="chili-pay-note"><a id="chili-paypal-fallback" href="https://www.paypal.com/ncp/payment/E8PX7DEBL98PS" target="_blank" rel="noopener">Open the chili ticket payment page</a></p>
+</div>
+</div>
+<div class="chili-error chili-status" id="chili-error" hidden>We could not save your signup just now. Please try again in a moment, or email info@kilgorelionsclub.com.</div>
+</div>
+</div>
+</div>
+</section>
+
 <section class="section" id="events">
 <div class="wrap">
 <div class="section-head">
@@ -1137,10 +1262,10 @@ Add a published issue by linking a PDF in /newsletters/, for example:
 <div class="event-card">
 <img alt="Kilgore Lions Club members in club aprons serving at the chili lunch" src="./chili-lunch.jpg">
 <div>
-<div class="month">Friday, January 22, 2027 · 11 AM to 2 PM</div>
-<h4>Annual Chili Luncheon</h4>
-<p>Our Lion chili, served hot at First Baptist Church in Kilgore. $10 per person. Buy a ticket from any Lion, or pay at the door. Want to pay ahead? Click the button and pay $10 for each person. Tell us your name at the door so we can find your tickets.</p>
-<a class="btn btn-gold" style="margin-top:6px" href="https://www.paypal.com/ncp/payment/E8PX7DEBL98PS" target="_blank" rel="noopener">Buy Chili Luncheon Tickets, $10 Each</a>
+<div class="month">Friday, January 22, 2027, 11:00 AM to 2:00 PM Central</div>
+<h4><a href="#chili">Annual Chili Luncheon</a></h4>
+<p>Our Lion chili, served hot at First Baptist Church in Kilgore. $10 per person. Buy a ticket from any Lion, or pay at the door with card or cash. Want to pay ahead? Use the ticket form and we will put your name on the list.</p>
+<a class="btn btn-gold" style="margin-top:6px" href="#chili">Get Chili Luncheon Tickets</a>
 </div>
 </div>
 <div class="event-card photo">
@@ -1476,6 +1601,7 @@ PO Box 1256<br>Kilgore, Texas 75663
 <a href="#lunches">Thursday Lunch</a>
 <a href="#calendar">Calendar</a>
 <a href="#newsletter">Newsletter</a>
+<a href="#chili">Chili Luncheon</a>
 <a href="#events">Events</a>
 <a href="#service">What We Do</a>
 <a href="#eyeglass-recycling">Eyeglass Recycling</a>
@@ -2473,6 +2599,7 @@ return '<article class="club-cal-detail-card"' + (index ? ' style="margin-top:16
 '<p class="club-cal-meta"><strong>When</strong><br>' + escapeHtml(formatWhen(event)) + '</p>' +
 (event.location ? '<p class="club-cal-meta"><strong>Where</strong><br>' + escapeHtml(event.location) + '</p>' : '') +
 (event.description ? '<p class="club-cal-desc">' + escapeHtml(event.description) + '</p>' : '') +
+(/chili luncheon/i.test(event.summary || '') ? '<a class="btn btn-gold" href="#chili" style="margin-bottom:10px">Get Chili Luncheon Tickets</a>' : '') +
 '<button type="button" class="btn btn-primary club-cal-add" data-uid="' + escapeHtml(event.uid) + '">Add to Calendar</button>' +
 '</article>';
 }).join('');
@@ -2818,6 +2945,170 @@ successEl.hidden = false;
 failEl.hidden = false;
 submitBtn.disabled = false;
 submitBtn.textContent = 'Subscribe Free';
+});
+});
+})();
+</script>
+
+<script>
+/* Chili Luncheon ticket signup: FormSubmit AJAX, live total, and PayPal checkout. */
+(function () {
+var form = document.getElementById('chili-form');
+var nameInput = document.getElementById('chili-name');
+var emailInput = document.getElementById('chili-email');
+var phoneInput = document.getElementById('chili-phone');
+var ticketsInput = document.getElementById('chili-tickets');
+var lionField = document.getElementById('chili-lion-field');
+var lionInput = document.getElementById('chili-lion');
+var totalEl = document.getElementById('chili-total');
+var errorEl = document.getElementById('chili-form-error');
+var submitBtn = document.getElementById('chili-submit');
+var successEl = document.getElementById('chili-success');
+var successText = document.getElementById('chili-success-text');
+var paypalActions = document.getElementById('chili-paypal-actions');
+var paypalBtn = document.getElementById('chili-paypal-btn');
+var paypalNote = document.getElementById('chili-paypal-note');
+var paypalFallback = document.getElementById('chili-paypal-fallback');
+var failEl = document.getElementById('chili-error');
+var PAYPAL_BUSINESS = '78KE2KUAE695J';
+var PAYPAL_LINK = 'https://www.paypal.com/ncp/payment/E8PX7DEBL98PS';
+if (!form || !nameInput || !emailInput || !ticketsInput || !submitBtn) return;
+
+function ticketCount() {
+var n = parseInt(ticketsInput.value, 10);
+if (isNaN(n)) return 0;
+return n;
+}
+
+function money(amount) {
+return '$' + amount.toFixed(2);
+}
+
+function selectedPay() {
+var picked = form.querySelector('input[name="chili-pay"]:checked');
+return picked ? picked.value : '';
+}
+
+function updateLionField() {
+if (!lionField) return;
+lionField.hidden = selectedPay() !== 'lion';
+}
+
+function updateTotal() {
+var n = ticketCount();
+if (n < 1) {
+totalEl.textContent = 'Total: $0.00';
+return;
+}
+totalEl.textContent = 'Total: ' + money(n * 10) + ' for ' + n + (n === 1 ? ' ticket' : ' tickets');
+}
+
+function paypalCheckoutUrl(qty) {
+var amount = (qty * 10).toFixed(2);
+return 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick'
++ '&business=' + encodeURIComponent(PAYPAL_BUSINESS)
++ '&item_name=' + encodeURIComponent('Chili Luncheon Tickets')
++ '&amount=' + encodeURIComponent(amount)
++ '&currency_code=USD'
++ '&no_shipping=1'
++ '&custom=' + encodeURIComponent('Chili Luncheon Tickets');
+}
+
+function looksLikeEmail(value) {
+return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+function validateChili() {
+var name = nameInput.value.trim();
+var email = emailInput.value.trim();
+var n = ticketCount();
+if (!name) return 'Please enter your full name.';
+if (!email) return 'Please enter your email address.';
+if (!looksLikeEmail(email)) return 'Please enter a valid email address.';
+if (n < 1 || n > 20) return 'Please enter a ticket count from 1 to 20.';
+if (!selectedPay()) return 'Please choose how you are paying.';
+return '';
+}
+
+function payLabel(value) {
+if (value === 'paypal') return 'Pay online now with PayPal';
+if (value === 'door') return 'Pay at the door with card or cash';
+if (value === 'lion') return 'I already bought a ticket from a Lion';
+return value;
+}
+
+function showSuccess(name, qty, pay) {
+var total = money(qty * 10);
+form.hidden = true;
+successEl.hidden = false;
+paypalActions.hidden = true;
+if (pay === 'paypal') {
+successText.textContent = 'Thank you, ' + name + '. Your name is on the list for ' + qty + (qty === 1 ? ' ticket.' : ' tickets.');
+paypalBtn.href = paypalCheckoutUrl(qty);
+paypalBtn.textContent = 'Pay ' + total + ' with PayPal';
+paypalNote.textContent = 'PayPal will open in a new tab for ' + total + '. The payment note is Chili Luncheon Tickets. If that checkout does not load, open the chili ticket payment page and select ' + qty + (qty === 1 ? ' ticket' : ' tickets') + ' at $10.00 each.';
+if (paypalFallback) paypalFallback.href = PAYPAL_LINK;
+paypalActions.hidden = false;
+} else if (pay === 'lion') {
+successText.textContent = 'Thank you, ' + name + '. Your Lion ticket is recorded. We will look for your name at the door.';
+} else {
+successText.textContent = 'Thank you, ' + name + '. Your name is on the list. You can pay at the door with card or cash.';
+}
+}
+
+ticketsInput.addEventListener('input', updateTotal);
+ticketsInput.addEventListener('change', updateTotal);
+form.querySelectorAll('input[name="chili-pay"]').forEach(function (input) {
+input.addEventListener('change', updateLionField);
+});
+updateTotal();
+updateLionField();
+
+form.addEventListener('submit', function (e) {
+e.preventDefault();
+var err = validateChili();
+errorEl.textContent = err;
+failEl.hidden = true;
+if (err) return;
+
+var qty = ticketCount();
+var pay = selectedPay();
+var name = nameInput.value.trim();
+submitBtn.disabled = true;
+submitBtn.textContent = 'Sending...';
+
+var payload = {
+_subject: 'New Chili Luncheon Ticket Signup',
+_template: 'table',
+_captcha: 'false',
+_replyto: emailInput.value.trim(),
+Event: 'Chili Luncheon 2027',
+'Full Name': name,
+Email: emailInput.value.trim(),
+Phone: phoneInput && phoneInput.value.trim() ? phoneInput.value.trim() : '(none)',
+'Tickets': String(qty),
+Total: money(qty * 10),
+'How Paying': payLabel(pay),
+'Lion Who Sold the Ticket': pay === 'lion' && lionInput && lionInput.value.trim() ? lionInput.value.trim() : '(none)'
+};
+
+fetch('https://formsubmit.co/ajax/info@kilgorelionsclub.com', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+body: JSON.stringify(payload)
+}).then(function (res) {
+return res.json().catch(function () { return {}; }).then(function (data) {
+if (!res.ok || data.success === false || data.success === 'false') {
+throw new Error((data && data.message) || 'Form submit failed');
+}
+return data;
+});
+}).then(function () {
+showSuccess(name, qty, pay);
+}).catch(function () {
+failEl.hidden = false;
+submitBtn.disabled = false;
+submitBtn.textContent = 'Send Ticket Signup';
 });
 });
 })();
